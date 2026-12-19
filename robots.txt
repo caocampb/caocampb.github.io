@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://caocampb.github.io/sitemap.xml

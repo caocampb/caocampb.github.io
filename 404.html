@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Not Found · Campbell Cao</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0a09'/%3E%3Cpolygon points='32,6 54,32 32,58 10,32' fill='%231a1510' stroke='%23b89658' stroke-width='2.5'/%3E%3Cpolygon points='32,12 48,32 32,52 16,32' fill='%236c0c0a'/%3E%3Cpolygon points='32,12 48,32 38,32 32,20' fill='%23c4221a'/%3E%3Cpolygon points='32,12 16,32 26,32 32,20' fill='%23e8462c'/%3E%3Cpolygon points='32,20 38,32 32,44 26,32' fill='%23991310'/%3E%3Cpolygon points='32,20 26,32 32,29' fill='%23ff9c78' opacity='0.78'/%3E%3C/svg%3E" />
+  <script>
+    (() => {
+      const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+      if (path === "/resume" || path === "/cv" || path === "/resume.pdf") {
+        window.location.replace("/Campbell_Cao_Resume.pdf");
+      }
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Bona Nova SC";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("/fonts/bona_nova_sc_bold.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Charter";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/fonts/charter_regular.woff2") format("woff2");
+    }
+
+    :root {
+      --abyss: oklch(0.11 0.004 65);
+      --parchment: oklch(0.845 0.032 82);
+      --bone-bright: oklch(0.95 0.015 84);
+      --ash: oklch(0.67 0.018 78);
+      --gold: oklch(0.76 0.095 82);
+      --gold-bright: oklch(0.87 0.092 85);
+      --crimson: oklch(0.42 0.145 27);
+      --crimson-bright: oklch(0.55 0.185 28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--abyss);
+      color: var(--parchment);
+      font-family: "Charter", serif;
+      font-size: clamp(16px, 0.34vw + 14.5px, 18.2px);
+      line-height: 1.44;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.5rem;
+      background-color: var(--abyss);
+      background-image:
+        radial-gradient(ellipse 52% 28% at 50% 0%, color-mix(in oklch, var(--crimson) 24%, transparent), transparent 70%),
+        radial-gradient(ellipse 84% 72% at 50% 42%, rgba(255, 244, 220, 0.015) 0%, rgba(0, 0, 0, 0.9) 100%),
+        url("/assets/stone_tile.webp");
+      background-size: 100% 100%, 100% 100%, 400px 400px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 30rem;
+      text-align: center;
+    }
+
+    .crest {
+      display: block;
+      width: min(100%, 17.5rem);
+      height: auto;
+      margin: 0 auto 0.9rem;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.96));
+    }
+
+    h1 {
+      font-family: "Bona Nova SC", "Charter", serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bone-bright);
+      margin-bottom: 0.7rem;
+    }
+
+    p {
+      color: var(--ash);
+      margin-bottom: 1.45rem;
+    }
+
+    .links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem 0.85rem;
+    }
+
+    a {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      text-decoration-color: color-mix(in oklch, var(--gold) 52%, transparent);
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--bone-bright);
+      text-decoration-color: var(--gold-bright);
+    }
+
+    a:focus-visible {
+      outline: 1.5px solid var(--gold-bright);
+      outline-offset: 4px;
+    }
+
+    .sep {
+      color: var(--crimson-bright);
+      font-size: 0.55rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="crest" src="/assets/crest_divider.webp" width="900" height="231" alt="" aria-hidden="true" />
+    <h1>Waystone Not Found</h1>
+    <p>That page does not exist here. Return to the main folio or open the résumé directly.</p>
+    <div class="links">
+      <a href="/">Campbell Cao</a>
+      <span class="sep" aria-hidden="true">◆</span>
+      <a href="/Campbell_Cao_Resume.pdf">View Résumé</a>
+    </div>
+  </main>
+</body>
+</html>
