@@ -564,7 +564,7 @@
       font-family: var(--font-display);
       font-size: 0.86rem;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--gold-bright);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.96);
@@ -1313,6 +1313,17 @@
       }
     }
 
+    @media (min-width: 741px) and (max-width: 920px) {
+      .columns {
+        grid-template-columns: 1.16fr 1fr;
+        gap: 1.8rem 1.45rem;
+      }
+
+      .artifact {
+        padding: 1.22rem 1.25rem 1.2rem;
+      }
+    }
+
     /* Lock the complete folio including footer above the fold on 1280x800 / 1440x800 laptop viewports */
     @media (min-width: 741px) and (max-height: 840px) {
       main {
@@ -1616,9 +1627,10 @@
     }
 
     .artifact-summary {
-      font-size: 0.89rem;
+      font-size: max(15px, 0.89rem);
       line-height: 1.44;
       color: var(--bone-bright);
+      text-wrap: pretty;
       padding-bottom: 0.72rem;
       margin-bottom: 0.75rem;
       border-bottom: 1px solid color-mix(in oklch, var(--gold) 26%, transparent);
@@ -1663,9 +1675,10 @@
     }
 
     .item-desc {
-      font-size: 0.86rem;
+      font-size: max(15px, 0.86rem);
       line-height: 1.42;
       color: var(--ash);
+      text-wrap: balance;
     }
 
     .item-desc a {
