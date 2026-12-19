@@ -572,7 +572,7 @@
 
     .reliquary-sub {
       font-family: var(--font-book);
-      font-size: 0.8rem;
+      font-size: max(14px, 0.84rem);
       font-style: italic;
       color: var(--ash);
     }
@@ -621,7 +621,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 1rem 0.65rem 0.88rem;
+      padding: 1.56rem 0.65rem 0.88rem;
       border: 1px solid color-mix(in oklch, var(--gold) 18%, transparent);
       background-color: transparent;
       background-image:
@@ -755,7 +755,7 @@
       justify-content: center;
       min-height: 2.35em;
       font-family: var(--font-display);
-      font-size: 0.69rem;
+      font-size: max(12px, 0.72rem);
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -773,7 +773,7 @@
     .relic-spell {
       margin-top: 0.2rem;
       font-family: var(--font-book);
-      font-size: 0.76rem;
+      font-size: max(13px, 0.8rem);
       font-style: italic;
       color: var(--ash);
       transition: color 150ms ease;
@@ -783,28 +783,29 @@
       color: var(--bone-bright);
     }
 
-    .relic-attuned {
+    .relic-equipped {
       position: absolute;
+      z-index: 3;
       top: 0.42rem;
       right: 0.45rem;
-      padding: 0.07rem 0.34rem;
-      border: 1px solid color-mix(in oklch, var(--gold) 36%, transparent);
+      padding: 0.1rem 0.38rem;
+      border: 1px solid color-mix(in oklch, var(--gold) 44%, transparent);
       background-color: transparent;
-      background-image: linear-gradient(180deg, rgba(16, 14, 11, 0.9), rgba(8, 7, 6, 0.96));
+      background-image: linear-gradient(180deg, rgba(18, 15, 11, 0.94), rgba(8, 7, 6, 0.98));
       font-family: var(--font-display);
-      font-size: 0.5rem;
+      font-size: max(10px, 0.56rem);
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold-bright);
     }
 
     .reliquary-inspect {
       display: grid;
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.46fr);
+      grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.42fr);
       gap: 0.75rem 1.45rem;
       align-items: start;
-      min-height: 4.5rem;
+      min-height: 4.8rem;
       margin-top: 1rem;
       padding-top: 0.95rem;
       border-top: 1px solid color-mix(in oklch, var(--gold) 22%, transparent);
@@ -819,7 +820,7 @@
 
     .ground-inspect-name {
       font-family: var(--font-display);
-      font-size: 0.86rem;
+      font-size: max(14.5px, 0.86rem);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -828,7 +829,7 @@
 
     .ground-inspect-meta {
       font-family: var(--font-book);
-      font-size: 0.79rem;
+      font-size: max(13.5px, 0.82rem);
       font-style: italic;
       font-variant-numeric: tabular-nums;
       color: var(--ash);
@@ -844,20 +845,20 @@
 
     .ground-inspect-hint {
       font-family: var(--font-book);
-      font-size: 0.76rem;
+      font-size: max(13.5px, 0.82rem);
       font-style: italic;
-      color: var(--bone);
+      color: var(--parchment);
     }
 
     .reliquary-clear {
       position: relative;
       padding: 0 0 1px;
       border: 0;
-      border-bottom: 1px solid color-mix(in oklch, var(--gold) 42%, transparent);
+      border-bottom: 1px solid color-mix(in oklch, var(--gold) 48%, transparent);
       background-color: transparent;
       color: var(--gold-bright);
       font-family: var(--font-book);
-      font-size: 0.76rem;
+      font-size: max(13.5px, 0.82rem);
       font-style: italic;
       cursor: pointer;
       touch-action: manipulation;
@@ -891,8 +892,8 @@
       position: relative;
       padding-left: 0.68rem;
       font-family: var(--font-book);
-      font-size: 0.78rem;
-      line-height: 1.36;
+      font-size: max(13.5px, 0.82rem);
+      line-height: 1.38;
       color: oklch(0.76 0.105 262);
     }
 
@@ -2161,9 +2162,9 @@
       <div class="reliquary-head">
         <div class="reliquary-title-group">
           <div class="reliquary-title" id="reliquary-title">Sanctuary Reliquary</div>
-          <div class="reliquary-sub">Preview in the Soulstone · Click to attune.</div>
+          <div class="reliquary-sub">Choose a relic to equip.</div>
         </div>
-        <button class="reliquary-close" id="reliquary-close" type="button" aria-label="Close Sanctuary Reliquary">Esc</button>
+        <button class="reliquary-close" id="reliquary-close" type="button" aria-label="Close Reliquary">Close</button>
       </div>
       <div class="reliquary-grid" id="reliquary-grid"></div>
       <div class="reliquary-inspect" id="ground-inspect">
@@ -2171,8 +2172,8 @@
           <div class="ground-inspect-name" id="gi-name">The Oculus</div>
           <div class="ground-inspect-meta" id="gi-meta">Swirling Crystal · Required Level 42</div>
           <div class="reliquary-inspect-actions">
-            <span class="ground-inspect-hint" id="gi-hint">Click to attune · Cast on dark stone.</span>
-            <button class="reliquary-clear" id="reliquary-clear" type="button" hidden>Return to ruby</button>
+            <span class="ground-inspect-hint" id="gi-hint">Click to equip · Click the page to cast Frozen Orb.</span>
+            <button class="reliquary-clear" id="reliquary-clear" type="button" hidden>Unequip</button>
           </div>
         </div>
         <ul class="ground-inspect-stats" id="gi-stats"></ul>
@@ -2207,7 +2208,7 @@
           class="soulstone-btn"
           id="soulstone-btn"
           type="button"
-          aria-label="Strike Sanctuary soulstone"
+          aria-label="Click ruby gem"
         ></button>
         <div class="soulstone-hp" id="soulstone-hp" aria-hidden="true">
           <div class="soulstone-hp-ghost" id="soulstone-hp-ghost"></div>
@@ -2321,7 +2322,7 @@
       <span id="gem-status" aria-live="polite">Austin, TX</span>
       <span class="footer-right">
         <span class="drop-anchor" id="drop-anchor">
-          <button class="equipped-chip" id="equipped-chip" type="button" hidden aria-label="Change attuned relic">
+          <button class="equipped-chip" id="equipped-chip" type="button" hidden aria-label="Change equipped relic">
             <img id="equipped-icon" width="20" height="20" decoding="async" alt="" />
             <span id="equipped-name"></span>
           </button>
@@ -2332,7 +2333,7 @@
             type="button"
             data-loot="Sanctuary Reliquary"
             data-loot-tier="crafted"
-            aria-label="Open Sanctuary Reliquary"
+            aria-label="Open Reliquary"
           >
             <span class="cube-art-stack" aria-hidden="true">
               <img
@@ -2583,27 +2584,18 @@
           });
       }
 
-      const VALID_RELIC_KINDS = new Set(["frost", "storm", "astral", "ember"]);
-      const VALID_RELIC_TIERS = new Set(["unique", "crafted"]);
+      const RELIC_CATALOG = {
+        frost: { kind: "frost", tier: "unique", name: "The Oculus", art: "assets/item_orb.webp" },
+        storm: { kind: "storm", tier: "unique", name: "The Stone of Jordan", art: "assets/item_ring.webp" },
+        ember: { kind: "ember", tier: "unique", name: "Mara’s Kaleidoscope", art: "assets/item_amulet.webp" },
+        astral: { kind: "astral", tier: "unique", name: "Enigma", art: "assets/item_charm.webp" },
+      };
       const parseSavedRelic = (raw) => {
+        if (Object.prototype.hasOwnProperty.call(RELIC_CATALOG, raw)) return RELIC_CATALOG[raw];
         try {
           const parsed = JSON.parse(raw);
-          if (
-            parsed &&
-            typeof parsed.name === "string" &&
-            parsed.name.length > 0 &&
-            parsed.name.length <= 48 &&
-            typeof parsed.kind === "string" &&
-            VALID_RELIC_KINDS.has(parsed.kind) &&
-            typeof parsed.tier === "string" &&
-            VALID_RELIC_TIERS.has(parsed.tier) &&
-            typeof parsed.art === "string" &&
-            /^assets\/relic_[a-z_]+\.webp$/.test(parsed.art) &&
-            Array.isArray(parsed.stats) &&
-            parsed.stats.every((s) => typeof s === "string")
-          ) {
-            return parsed;
-          }
+          const kind = parsed && typeof parsed.kind === "string" ? parsed.kind : "";
+          if (Object.prototype.hasOwnProperty.call(RELIC_CATALOG, kind)) return RELIC_CATALOG[kind];
         } catch {
           /* Fall through to null */
         }
@@ -2611,10 +2603,12 @@
       };
 
       const persistEquippedItem = (item) => {
-        equippedItem = item;
+        equippedItem = item && Object.prototype.hasOwnProperty.call(RELIC_CATALOG, item.kind)
+          ? RELIC_CATALOG[item.kind]
+          : null;
         applyEquippedPowers(equippedItem);
         try {
-          if (equippedItem) window.localStorage.setItem(EQUIP_KEY, JSON.stringify(equippedItem));
+          if (equippedItem) window.localStorage.setItem(EQUIP_KEY, equippedItem.kind);
           else window.localStorage.removeItem(EQUIP_KEY);
         } catch {
           /* Ignore storage errors */
@@ -2791,6 +2785,7 @@
         const target = ev.target;
         if (!(target instanceof Element)) return;
         if (target.closest("a, button") || !equippedItem) return;
+        if (window.getSelection()?.toString()) return;
         withArena((api) => api.castSpell(equippedItem.kind, ev.clientX, ev.clientY));
       });
     })();
