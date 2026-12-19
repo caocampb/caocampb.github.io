@@ -1,0 +1,4 @@
+Bona Nova SC is copyright (c) 2020, The Bona Nova Project Authors
+(https://github.com/kosmynkab/Bona-Nova), originally designed by Andrzej Heidrich,
+licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+https://scripts.sil.org/OFL
