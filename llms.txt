@@ -1,0 +1,44 @@
+# Campbell Cao
+
+> Product engineer and AI-native builder in Austin, TX. Building software people want to come back to.
+
+## Summary
+
+- Based in Austin, TX; currently exploring what to build or join next.
+- Strength: end-to-end product engineering, AI-native full-stack shipping, real-time multiplayer software, interactive UI, and game feel.
+- Solo-built and ran Math Raiders at Alpha School, scaling from prototype to production across private and public K-12 schools.
+
+## Experience
+
+### Alpha School (Apr 2025 - Dec 2026)
+AI Education Engineer, Austin, TX
+- Solo-built Math Raiders, Alpha's production real-time multiplayer math-fact fluency game, scaling from prototype to K-12 students across private and public schools.
+- Outperformed and replaced the incumbent learning app after winning a head-to-head school trial to earn network-wide rollout.
+- Built guided K-5 lessons in collaboration with learning scientists.
+- Owned production end to end: staff dashboards, live school support, and rapid fixes.
+- Shipped daily with AI agents using strict CI, automated playtesting, and staged rollouts.
+
+### Gauntlet AI (Jan - Mar 2025)
+AI Engineering Fellow, Cohort 1, Austin, TX
+- Completed Cohort 1 of Gauntlet AI's intensive AI-first engineering program.
+- Built and shipped full-stack AI apps weekly from scratch under tight deadlines.
+
+## Education
+
+- University of Southern California, Los Angeles: B.S., Computer Science / Business Administration (GPA 3.5 / 4.0).
+
+## Public Proof (Math Raiders)
+
+- [Alpha livestream](https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s): Dr. Zach Groshell discussing kids loving Math Raiders (1:12:48-1:14:23).
+- [Live student gameplay (Austen Allred)](https://x.com/Austen/status/2116382500524036526): Kindergartener gameplay clip shared publicly.
+- [Live student gameplay (Nat Eliason)](https://x.com/nateliason/status/2121018306303775069): Kindergartener gameplay clip shared publicly.
+- [Parent playtest thread](https://x.com/robfig/status/1991586322511982860): Early parent feedback and live product iteration in public replies.
+
+## Links and Contact
+
+- [Personal site](https://caocampb.github.io/): Interactive personal folio and overview.
+- [One-page résumé PDF](https://caocampb.github.io/Campbell_Cao_Resume.pdf): Public vector PDF résumé.
+- [Email](mailto:campbellcao@gmail.com): campbellcao@gmail.com
+- [X](https://x.com/bluelightct): @bluelightct
+- [GitHub](https://github.com/caocampb): caocampb
+- [LinkedIn](https://www.linkedin.com/in/campbellcao/): campbellcao
