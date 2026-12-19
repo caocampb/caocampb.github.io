@@ -335,6 +335,16 @@
       z-index: 35;
     }
 
+    .sanctuary-floor-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sanctuary-floor-canvas[hidden],
     .sanctuary-canvas[hidden] {
       display: none;
     }
@@ -879,6 +889,27 @@
       transition: filter 240ms ease;
     }
 
+    /* Pixel-registered second print: molten lava fissures cracking inside the exact crest silhouette */
+    .crest-fractured {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .crest-wrap[data-heat="1"] .crest-fractured {
+      opacity: 0.48;
+    }
+
+    .crest-wrap[data-heat="2"] .crest-fractured {
+      opacity: 0.82;
+    }
+
+    .crest-wrap[data-heat="3"] .crest-fractured,
+    .crest-wrap[data-gem="perfect"] .crest-fractured {
+      opacity: 1;
+    }
+
     /* Clickable Diablo II Battle.net Chat Gem Easter egg right over the soulstone jewel */
     .soulstone-btn {
       position: absolute;
@@ -1118,6 +1149,45 @@
 
     .connect-links a {
       padding-block: 0.18rem;
+    }
+
+    /* Invisible-at-rest click-to-copy email with spatial antique-gold confirmation whisper */
+    .email-link {
+      position: relative;
+    }
+
+    .email-link::after {
+      content: "Copied";
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translate(-50%, 4px);
+      padding: 0.14rem 0.46rem;
+      border: 1px solid color-mix(in oklch, var(--unique) 64%, transparent);
+      background-color: transparent;
+      background-image: linear-gradient(180deg, rgba(16, 14, 11, 0.96), rgba(7, 6, 5, 0.99));
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.94), 0 0 14px color-mix(in oklch, var(--unique) 28%, transparent);
+      color: var(--unique);
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .email-link.is-identified {
+      color: var(--unique);
+      text-decoration-color: var(--gold-bright);
+      text-shadow: 0 0 16px color-mix(in oklch, var(--unique) 65%, transparent);
+    }
+
+    .email-link.is-identified::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     .sep {
@@ -1833,23 +1903,44 @@
       transition: color 150ms ease, border-color 150ms ease, box-shadow 180ms ease, transform 140ms var(--ease-out);
     }
 
+    .cube-art-stack {
+      position: relative;
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
     .cube-trigger-art {
+      display: block;
       width: 20px;
       height: 20px;
       object-fit: contain;
-      flex-shrink: 0;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
-      transition: filter 180ms ease, transform 180ms var(--ease-out);
+      transition: filter 180ms ease, opacity 180ms var(--ease-out);
     }
 
-    .cube-trigger.is-forging {
+    .cube-trigger-open {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cube-trigger.is-forging,
+    .cube-trigger.is-open {
       border-color: var(--crafted-bright);
       color: var(--crafted-bright);
       box-shadow: 0 0 22px color-mix(in oklch, var(--crafted) 45%, transparent);
     }
 
+    .cube-trigger.is-forging .cube-trigger-open,
+    .cube-trigger.is-open .cube-trigger-open {
+      opacity: 1;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
-      .cube-trigger.is-forging .cube-trigger-art {
+      .cube-trigger.is-forging .cube-art-stack {
         animation: cube-forge 230ms var(--ease-out) 1;
         filter: drop-shadow(0 0 12px color-mix(in oklch, var(--crafted-bright) 92%, transparent));
       }
@@ -1862,9 +1953,12 @@
         box-shadow: 0 0 16px color-mix(in oklch, var(--crafted) 24%, transparent);
       }
 
-      .cube-trigger:hover .cube-trigger-art {
+      .cube-trigger:hover .cube-trigger-open {
+        opacity: 1;
+      }
+
+      .cube-trigger:hover .cube-art-stack {
         filter: drop-shadow(0 0 8px color-mix(in oklch, var(--crafted) 70%, transparent));
-        transform: scale(1.08);
       }
     }
 
@@ -1883,7 +1977,7 @@
         box-shadow: none;
       }
 
-      .torchlight, .sanctuary-canvas, .arena-exit, .ground-loot-layer, .vfx-layer, .artifact::before, .artifact-sheen, .crest-wrap, .masthead-rule, .blade-rule, .drop-anchor {
+      .torchlight, .sanctuary-floor-canvas, .sanctuary-canvas, .arena-exit, .ground-loot-layer, .vfx-layer, .artifact::before, .artifact-sheen, .crest-wrap, .masthead-rule, .blade-rule, .drop-anchor {
         display: none;
       }
 
@@ -1899,6 +1993,7 @@
   <div class="torchlight" id="torchlight" aria-hidden="true">
     <div class="torchlight-core"></div>
   </div>
+  <canvas class="sanctuary-floor-canvas" id="sanctuary-floor-canvas" width="0" height="0" hidden aria-hidden="true"></canvas>
   <canvas class="sanctuary-canvas" id="sanctuary-canvas" width="0" height="0" hidden aria-hidden="true"></canvas>
   <div class="vfx-layer" id="vfx-layer" aria-hidden="true"></div>
   <button class="arena-exit" id="arena-exit" type="button" hidden>Esc · Clear</button>
@@ -1926,6 +2021,16 @@
           width="900"
           height="231"
           fetchpriority="high"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="crest-img crest-fractured"
+          id="crest-fractured"
+          data-src="assets/crest_fractured.webp"
+          width="900"
+          height="231"
+          decoding="async"
           alt=""
           aria-hidden="true"
         />
@@ -1980,7 +2085,7 @@
         <section class="section">
           <h2>Connect</h2>
           <p>
-            Reach me at <a href="mailto:campbellcao@gmail.com">campbellcao@gmail.com</a>.
+            Reach me at <a class="email-link" id="email-link" href="mailto:campbellcao@gmail.com">campbellcao@gmail.com</a>.
           </p>
           <div class="connect-links" data-loot="Waypoints · X · GitHub · LinkedIn" data-loot-tier="magic">
             <a href="https://x.com/bluelightct">X</a>
@@ -2075,16 +2180,26 @@
             data-loot-tier="crafted"
             aria-label="Roll relic cube"
           >
-            <img
-              class="cube-trigger-art"
-              src="assets/relic_cube.webp"
-              width="20"
-              height="20"
-              loading="lazy"
-              decoding="async"
-              alt=""
-              aria-hidden="true"
-            />
+            <span class="cube-art-stack" aria-hidden="true">
+              <img
+                class="cube-trigger-art"
+                src="assets/relic_cube.webp"
+                width="20"
+                height="20"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <img
+                class="cube-trigger-art cube-trigger-open"
+                id="cube-open-img"
+                data-src="assets/relic_cube_open.webp"
+                width="20"
+                height="20"
+                decoding="async"
+                alt=""
+              />
+            </span>
             <span>Cube</span>
           </button>
         </span>
@@ -2148,8 +2263,16 @@
       /* 2. Footer status, Alt loot-label reveal, and saved Unique relic badge */
       const gemStatus = document.getElementById("gem-status");
       const gemBtn = document.getElementById("soulstone-btn");
+      const crestFractured = document.getElementById("crest-fractured");
+      const cubeOpenImg = document.getElementById("cube-open-img");
+      const emailLink = document.getElementById("email-link");
+      const resumeBtn = document.querySelector(".forged-cta");
       const dropAnchor = document.getElementById("drop-anchor");
       const cubeBtn = document.getElementById("cube-btn");
+
+      const wakeSecondPrint = (img) => {
+        if (img && !img.getAttribute("src") && img.dataset.src) img.src = img.dataset.src;
+      };
       const lootTray = document.getElementById("loot-tray");
       const lootTooltip = document.getElementById("loot-tooltip");
       const lootArt = document.getElementById("loot-art");
@@ -2177,7 +2300,7 @@
 
       window.addEventListener("keydown", (ev) => {
         if (ev.key === "Alt" && !document.body.dataset.arena) document.body.classList.add("show-loot");
-        if (ev.key === "Escape" && lootTray && !lootTray.hidden) hideTray();
+        if (ev.key === "Escape" && lootTray && !lootTray.hidden) hideTray(true);
       });
       window.addEventListener("keyup", (ev) => {
         if (ev.key === "Alt") document.body.classList.remove("show-loot");
@@ -2216,10 +2339,11 @@
 
       const isSameItem = (a, b) => Boolean(a && b && a.name === b.name && a.kind === b.kind);
 
-      const hideTray = () => {
-        if (!lootTray || !lootTooltip) return;
+      const hideTray = (playUndo = false) => {
+        if (!lootTray || !lootTooltip || lootTray.hidden) return;
         lootTooltip.classList.remove("is-visible");
         lootTray.hidden = true;
+        if (playUndo) arenaApi?.playSound("loot_dismiss");
       };
 
       const openTrayWithItem = (item) => {
@@ -2301,14 +2425,46 @@
       if (equippedChip) {
         equippedChip.addEventListener("click", () => {
           if (document.body.dataset.arena || !equippedItem) return;
-          if (!lootTray.hidden && isSameItem(shownItem, equippedItem)) hideTray();
+          if (!lootTray.hidden && isSameItem(shownItem, equippedItem)) hideTray(true);
           else openTrayWithItem(equippedItem);
         });
       }
 
+      if (emailLink) {
+        let copyTimer = 0;
+        emailLink.addEventListener("pointerenter", () => void loadArena(), { once: true, passive: true });
+        emailLink.addEventListener("click", (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+          ev.preventDefault();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            void navigator.clipboard.writeText("campbellcao@gmail.com").catch(() => {});
+          }
+          window.clearTimeout(copyTimer);
+          emailLink.classList.remove("is-identified");
+          void emailLink.offsetWidth;
+          emailLink.classList.add("is-identified");
+          flashStatus("Copied campbellcao@gmail.com.", "is-unique");
+          void loadArena().then((api) => api.playSound("scroll_copy", ev.clientX));
+          copyTimer = window.setTimeout(() => {
+            emailLink.classList.remove("is-identified");
+          }, 1850);
+        });
+      }
+
+      if (resumeBtn) {
+        resumeBtn.addEventListener("pointerenter", () => void loadArena(), { once: true, passive: true });
+        resumeBtn.addEventListener("pointerdown", (ev) => {
+          void loadArena().then((api) => api.playSound("stone_latch", ev.clientX));
+        });
+      }
+
       if (cubeBtn) {
-        cubeBtn.addEventListener("pointerenter", () => void loadArena(), { once: true, passive: true });
+        cubeBtn.addEventListener("pointerenter", () => {
+          wakeSecondPrint(cubeOpenImg);
+          void loadArena();
+        }, { once: true, passive: true });
         cubeBtn.addEventListener("click", () => {
+          wakeSecondPrint(cubeOpenImg);
           cubeBtn.classList.remove("is-forging");
           void cubeBtn.offsetWidth;
           cubeBtn.classList.add("is-forging");
@@ -2318,9 +2474,13 @@
       }
 
       if (gemBtn) {
-        gemBtn.addEventListener("pointerenter", () => void loadArena(), { once: true, passive: true });
+        gemBtn.addEventListener("pointerenter", () => {
+          wakeSecondPrint(crestFractured);
+          void loadArena();
+        }, { once: true, passive: true });
         gemBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
+          wakeSecondPrint(crestFractured);
           void loadArena().then((api) => api.strikeSoulstone(1, true));
         });
       }
@@ -2329,7 +2489,7 @@
         if (document.body.dataset.arena) return;
         const target = ev.target;
         if (!(target instanceof Element)) return;
-        if (lootTray && !lootTray.hidden && dropAnchor && !dropAnchor.contains(target)) hideTray();
+        if (lootTray && !lootTray.hidden && dropAnchor && !dropAnchor.contains(target)) hideTray(true);
         if (target.closest("a, button") || !equippedItem) return;
         void loadArena().then((api) => api.castSpell(equippedItem.kind, ev.clientX, ev.clientY));
       });
