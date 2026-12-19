@@ -40,13 +40,14 @@
     }
 
     :root {
-      --paper: #fafaf8;
-      --ink: #1c1c1a;
-      --ink-muted: #575751;
-      --rule: #cfcec6;
-      --underline: #a8a79f;
+      --paper: #fcfcfb;
+      --ink: #1a1a18;
+      --ink-muted: #686860;
+      --ink-faint: #9a9a92;
+      --rule: #e6e5de;
+      --underline: #c8c7be;
       --font-serif: "Charter", "Bitstream Charter", Georgia, serif;
-      --font-sans: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
     }
 
     * {
@@ -59,8 +60,8 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-serif);
-      font-size: clamp(16.5px, 0.4vw + 16px, 19px);
-      line-height: 1.45;
+      font-size: clamp(16.5px, 0.3vw + 16px, 18.5px);
+      line-height: 1.52;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       font-kerning: normal;
@@ -75,23 +76,22 @@
 
     main {
       width: 100%;
-      max-width: 40.5rem;
+      max-width: 39.5rem;
       margin: 0 auto;
-      padding: clamp(2.75rem, 8vh, 5rem) clamp(1.25rem, 5.5vw, 2.5rem) clamp(3.5rem, 9vh, 5.5rem);
+      padding: clamp(3.5rem, 11vh, 6.5rem) clamp(1.35rem, 6vw, 2.5rem) clamp(3rem, 8vh, 4.5rem);
     }
 
     a {
-      color: inherit;
+      color: var(--ink);
       text-decoration: underline;
       text-decoration-color: var(--underline);
       text-decoration-thickness: 1px;
-      text-underline-offset: 0.17em;
+      text-underline-offset: 0.19em;
       transition: color 120ms ease, text-decoration-color 120ms ease;
     }
 
     a:hover,
     a:focus-visible {
-      color: var(--ink);
       text-decoration-color: var(--ink);
     }
 
@@ -99,147 +99,114 @@
       white-space: nowrap;
     }
 
-    /* Letterhead: tracked geometric sans matching the print résumé */
     header {
-      margin-bottom: 2.3rem;
+      margin-bottom: 2.1rem;
     }
 
     h1 {
       font-family: var(--font-sans);
-      font-size: 1.32rem;
+      font-size: 1rem;
       font-weight: 500;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      line-height: 1.2;
-      margin-bottom: 0.65rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.3;
     }
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.35rem 1.25rem;
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      line-height: 1.6;
+    .lead p + p {
+      margin-top: 1rem;
     }
 
-    nav a {
-      text-decoration-color: transparent;
+    .lead em {
+      font-style: italic;
     }
 
-    nav a:hover,
-    nav a:focus-visible {
-      text-decoration-color: var(--ink);
+    .columns {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.5rem 2.75rem;
+      margin-top: 3.1rem;
     }
 
-    .intro {
-      margin-bottom: 2.35rem;
-    }
-
-    section {
-      border-top: 1px solid var(--rule);
-      padding-top: 0.65rem;
-      margin-bottom: 2.35rem;
-    }
-
-    section:last-of-type {
-      margin-bottom: 0;
+    @media (max-width: 600px) {
+      .columns {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
     }
 
     h2 {
       font-family: var(--font-sans);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 1.05rem;
+      letter-spacing: -0.005em;
     }
 
-    p + p,
-    p + ul {
+    .item + .item {
+      margin-top: 1.15rem;
+    }
+
+    .item-title {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.35;
+      margin-bottom: 0.16rem;
+    }
+
+    .item-title .arrow {
+      font-family: var(--font-sans);
+      font-size: 0.78em;
+      color: var(--ink-faint);
+      margin-left: 0.18em;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .item-desc a {
+      color: var(--ink-muted);
+      text-decoration-color: var(--underline);
+    }
+
+    .item-desc a:hover,
+    .item-desc a:focus-visible {
+      color: var(--ink);
+      text-decoration-color: var(--ink);
+    }
+
+    .section {
+      margin-top: 3.1rem;
+    }
+
+    .section p + p {
       margin-top: 0.95rem;
     }
 
-    ul {
-      list-style: none;
-    }
-
-    li {
-      position: relative;
-      padding-left: 1.25rem;
-      margin-bottom: 0.55rem;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
-    }
-
-    li::before {
-      content: "•";
-      position: absolute;
-      left: 0.05rem;
-      top: 0.46rem;
-      font-size: 0.62rem;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .entry {
-      margin-bottom: 1.15rem;
-    }
-
-    .entry:last-child {
-      margin-bottom: 0;
-    }
-
-    .entry-head {
+    footer {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.15rem 1rem;
-    }
-
-    .org {
-      font-size: 1.08rem;
-      font-weight: 400;
-      line-height: 1.3;
-    }
-
-    .date {
-      font-size: 0.96rem;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
-
-    .role {
-      font-size: 0.95rem;
-      font-style: italic;
-      color: var(--ink-muted);
-      margin-top: 0.1rem;
-    }
-
-    footer {
-      margin-top: 3.1rem;
+      margin-top: 3.6rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
       font-family: var(--font-sans);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      font-size: 0.78rem;
+      color: var(--ink-faint);
     }
 
     @media print {
       :root {
         --paper: #ffffff;
         --ink: #000000;
-        --ink-muted: #222222;
-        --rule: #000000;
+        --ink-muted: #333333;
+        --ink-faint: #555555;
+        --rule: #cccccc;
       }
 
       main {
@@ -252,84 +219,102 @@
   <main>
     <header>
       <h1>Campbell Cao</h1>
-      <nav aria-label="Links">
-        <span>Austin, TX</span>
-        <a href="./Campbell_Cao_Resume.pdf">Résumé (PDF)</a>
-        <a href="https://github.com/caocampb">GitHub</a>
-        <a href="https://x.com/bluelightct">X</a>
-        <a href="https://www.linkedin.com/in/campbellcao/">LinkedIn</a>
-        <a href="mailto:campbellcao@gmail.com">Email</a>
-      </nav>
     </header>
 
-    <p class="intro">
-      Product engineer in Austin. Previously at Alpha School, where I <span class="nowrap">solo-built</span>
-      and ran Math Raiders, Alpha’s production <span class="nowrap">real-time</span> multiplayer
-      <span class="nowrap">math-fact</span> fluency game used by thousands of <span class="nowrap">K–8</span>
-      students across private and public schools.
-    </p>
-
-    <section>
-      <h2>Math Raiders</h2>
+    <div class="lead">
       <p>
-        Math Raiders won a school pilot against the incumbent (3× daily practice,
-        over 3× fluency gains) to become Alpha’s <span class="nowrap">network-wide</span>
-        fluency app. I <span class="nowrap">co-designed</span> guided <span class="nowrap">K–5</span>
-        lessons with learning scientists, built staff dashboards and support tools, and shipped
-        daily with AI agents with zero <span class="nowrap">school-day</span> outages.
+        <em>Building software kids want to come back to.</em> Most recently, I
+        <span class="nowrap">solo-built</span> and ran Math Raiders at Alpha School, their
+        production <span class="nowrap">real-time</span> multiplayer <span class="nowrap">math-fact</span>
+        fluency game used by thousands of <span class="nowrap">K–8</span> students across private
+        and public schools.
       </p>
-      <ul>
-        <li>
-          Alpha livestream: <a href="https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s">Dr. Zach Groshell on kids loving Math Raiders</a> (<span class="nowrap">1:12:48–1:14:23</span>)
-        </li>
-        <li>
-          Live student gameplay: kindergartener clips shared by <a class="nowrap" href="https://x.com/Austen/status/2116382500524036526">Austen Allred</a> and <a class="nowrap" href="https://x.com/nateliason/status/2121018306303775069">Nat Eliason</a>
-        </li>
-        <li>
-          Parent playtest thread: <a href="https://x.com/robfig/status/1991586322511982860">early parent feedback and live iteration</a> in public replies
-        </li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Background</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <div class="org">Alpha School</div>
-          <div class="date">Apr 2025–Dec 2026</div>
-        </div>
-        <div class="role">AI Education Engineer, Austin</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div class="org">Gauntlet AI</div>
-          <div class="date">Jan–Mar 2025</div>
-        </div>
-        <div class="role">AI Engineering Fellow, Cohort 1, Austin</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div class="org">University of Southern California</div>
-          <div class="date">Los Angeles</div>
-        </div>
-        <div class="role">B.S., Computer Science / Business Administration</div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
       <p>
-        Reach me at <a href="mailto:campbellcao@gmail.com">campbellcao@gmail.com</a>, read my
-        <a href="./Campbell_Cao_Resume.pdf">résumé (PDF)</a>, or find me on
-        <a href="https://github.com/caocampb">GitHub</a>,
-        <a href="https://x.com/bluelightct">X</a>, and
-        <a href="https://www.linkedin.com/in/campbellcao/">LinkedIn</a>.
+        What I’m proudest of isn’t beating the incumbent in a pilot, though that won the rollout.
+        It’s watching kids ask to play a math drill app and call it their favorite.
+      </p>
+    </div>
+
+    <div class="columns">
+      <section>
+        <h2>Math Raiders</h2>
+
+        <div class="item">
+          <div class="item-title">
+            <a href="https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s">Alpha livestream</a><span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="item-desc">
+            Dr. Zach Groshell on kids loving Math Raiders (<span class="nowrap">1:12:48–1:14:23</span>).
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="item-title">Live gameplay</div>
+          <p class="item-desc">
+            Kindergartener clips shared by <a class="nowrap" href="https://x.com/Austen/status/2116382500524036526">Austen Allred</a> and <a class="nowrap" href="https://x.com/nateliason/status/2121018306303775069">Nat Eliason</a>.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="item-title">
+            <a href="https://x.com/robfig/status/1991586322511982860">Parent playtest</a><span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="item-desc">
+            Early parent feedback and live iteration in public replies.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Elsewhere</h2>
+
+        <div class="item">
+          <div class="item-title">
+            <a href="./Campbell_Cao_Resume.pdf">Résumé</a><span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="item-desc">One-page PDF.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-title">
+            <a href="https://github.com/caocampb">GitHub</a><span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="item-desc">Code and daily commits.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-title">
+            <a href="https://www.linkedin.com/in/campbellcao/">LinkedIn</a><span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="item-desc">Background.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>Now</h2>
+      <p>
+        Taking a breather in Austin after Alpha and thinking about what to build next.
+      </p>
+      <p>
+        Interested in what happens when AI agents write most of the code and the real craft shifts
+        to product taste, clean architecture, and encoding engineering judgment into strict
+        automated checks and playtests.
       </p>
     </section>
 
-    <footer>Set in Bitstream Charter.</footer>
+    <section class="section">
+      <h2>Connect</h2>
+      <p>
+        Reach me on <a href="https://x.com/bluelightct">X</a> or at
+        <a href="mailto:campbellcao@gmail.com">campbellcao@gmail.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      <span>Austin, TX</span>
+      <span>2026</span>
+    </footer>
   </main>
 </body>
 </html>
