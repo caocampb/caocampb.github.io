@@ -48,6 +48,18 @@
       to { --ember-angle: 360deg; }
     }
 
+    @keyframes torch-halo-breath {
+      0%, 100% { transform: scale(0.975); opacity: 0.88; }
+      38% { transform: scale(1.032); opacity: 1; }
+      71% { transform: scale(0.992); opacity: 0.92; }
+    }
+
+    @keyframes torch-relief-breath {
+      0%, 100% { transform: scale(0.965); opacity: 0.85; }
+      44% { transform: scale(1.038); opacity: 1; }
+      78% { transform: scale(0.988); opacity: 0.9; }
+    }
+
     @keyframes forge-sweep {
       0% { --sheen-x: -35%; opacity: 0; }
       18% { opacity: 1; }
@@ -235,34 +247,74 @@
       overflow-x: clip;
     }
 
-    /* GPU-composited Diablo II Light Radius (scales dynamically when Ring / SOJ is equipped) */
+    /* Dual-layer GPU Diablo II Light Radius: screen Kelvin scatter + color-dodge stone relief */
     .torchlight {
       position: fixed;
       top: 0;
       left: 0;
-      width: 660px;
-      height: 660px;
-      margin: -330px 0 0 -330px;
       pointer-events: none;
       z-index: 1;
       opacity: 0;
-      mix-blend-mode: screen;
       transition: opacity 420ms ease;
       will-change: transform;
     }
 
-    .torchlight-core {
+    .torchlight-halo {
+      width: 900px;
+      height: 900px;
+      margin: -450px 0 0 -450px;
+      mix-blend-mode: screen;
+    }
+
+    .torchlight-relief {
+      width: 740px;
+      height: 740px;
+      margin: -370px 0 0 -370px;
+      mix-blend-mode: color-dodge;
+    }
+
+    .torchlight-scale {
       width: 100%;
       height: 100%;
+      transform: scale(1);
+      transition: transform 380ms var(--ease-out);
+    }
+
+    .torchlight-halo-core,
+    .torchlight-relief-core {
+      width: 100%;
+      height: 100%;
+      will-change: transform, opacity;
+    }
+
+    .torchlight-halo-core {
       background-image: radial-gradient(
         circle at 50% 50%,
-        rgba(232, 178, 92, 0.115) 0%,
-        rgba(196, 118, 48, 0.055) 28%,
-        rgba(148, 42, 24, 0.022) 52%,
-        transparent 72%
+        rgba(255, 224, 168, 0.036) 0%,
+        rgba(214, 154, 78, 0.018) 28%,
+        rgba(156, 78, 36, 0.007) 54%,
+        transparent 74%
       );
-      transform: scale(1);
-      transition: transform 380ms var(--ease-out), opacity 320ms ease;
+    }
+
+    .torchlight-relief-core {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(246, 212, 152, 0.145) 0%,
+        rgba(202, 152, 84, 0.072) 30%,
+        rgba(146, 86, 38, 0.022) 56%,
+        transparent 74%
+      );
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .torchlight-halo-core {
+        animation: torch-halo-breath 5.9s ease-in-out infinite;
+      }
+
+      .torchlight-relief-core {
+        animation: torch-relief-breath 3.7s ease-in-out infinite;
+      }
     }
 
     .torchlight.is-lit {
@@ -270,58 +322,110 @@
     }
 
     /* Equipped Frostsphere: cool crystalline sapphire aura in torchlight */
-    body[data-power-light="frost"] .torchlight-core {
-      transform: scale(1.32);
+    body[data-power-light="frost"] .torchlight-scale {
+      transform: scale(1.06);
+    }
+
+    body[data-power-light="frost"] .torchlight-halo-core {
       background-image: radial-gradient(
         circle at 50% 50%,
-        rgba(136, 218, 255, 0.2) 0%,
-        rgba(64, 152, 255, 0.095) 30%,
+        rgba(176, 232, 255, 0.046) 0%,
+        rgba(78, 162, 255, 0.022) 30%,
+        transparent 70%
+      );
+    }
+
+    body[data-power-light="frost"] .torchlight-relief-core {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(166, 224, 255, 0.19) 0%,
+        rgba(72, 152, 244, 0.092) 32%,
+        transparent 70%
+      );
+    }
+
+    /* Equipped Storm Signet: clean monochromatic electric silver-blue aura */
+    body[data-power-light="storm"] .torchlight-scale {
+      transform: scale(1.08);
+    }
+
+    body[data-power-light="storm"] .torchlight-halo-core {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(218, 234, 255, 0.048) 0%,
+        rgba(116, 162, 255, 0.022) 30%,
+        transparent 70%
+      );
+    }
+
+    body[data-power-light="storm"] .torchlight-relief-core {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(210, 228, 255, 0.2) 0%,
+        rgba(108, 154, 248, 0.095) 32%,
+        transparent 70%
+      );
+    }
+
+    /* Equipped Astral Relic: quiet arcane indigo-lavender shimmer */
+    body[data-power-light="astral"] .torchlight-scale {
+      transform: scale(1.06);
+    }
+
+    body[data-power-light="astral"] .torchlight-halo-core {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(196, 186, 255, 0.044) 0%,
+        rgba(128, 110, 232, 0.02) 30%,
+        transparent 70%
+      );
+    }
+
+    body[data-power-light="astral"] .torchlight-relief-core {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(188, 178, 255, 0.185) 0%,
+        rgba(118, 98, 224, 0.088) 32%,
+        transparent 70%
+      );
+    }
+
+    /* Equipped Ember Pendant: warm molten hearth firelight */
+    body[data-power-light="ember"] .torchlight-scale {
+      transform: scale(1.08);
+    }
+
+    body[data-power-light="ember"] .torchlight-halo-core {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 196, 122, 0.048) 0%,
+        rgba(218, 108, 46, 0.024) 30%,
+        rgba(148, 46, 20, 0.008) 54%,
         transparent 72%
       );
     }
 
-    /* Equipped Storm Signet: Sanctuary gold + electric blue core */
-    body[data-power-light="storm"] .torchlight-core {
-      transform: scale(1.42);
+    body[data-power-light="ember"] .torchlight-relief-core {
       background-image: radial-gradient(
         circle at 50% 50%,
-        rgba(255, 224, 138, 0.22) 0%,
-        rgba(132, 162, 255, 0.105) 24%,
-        rgba(226, 168, 66, 0.07) 48%,
-        transparent 74%
-      );
-    }
-
-    /* Equipped Astral Relic: arcane blue shimmer in torchlight */
-    body[data-power-light="astral"] .torchlight-core {
-      transform: scale(1.26);
-      background-image: radial-gradient(
-        circle at 50% 50%,
-        rgba(142, 176, 255, 0.17) 0%,
-        rgba(224, 176, 88, 0.07) 32%,
+        rgba(255, 188, 108, 0.205) 0%,
+        rgba(214, 102, 42, 0.098) 32%,
+        rgba(142, 42, 18, 0.03) 56%,
         transparent 72%
-      );
-    }
-
-    /* Equipped Ember Pendant: warm molten ember firelight */
-    body[data-power-light="ember"] .torchlight-core {
-      transform: scale(1.38);
-      background-image: radial-gradient(
-        circle at 50% 50%,
-        rgba(255, 166, 78, 0.2) 0%,
-        rgba(218, 86, 36, 0.105) 30%,
-        rgba(148, 38, 18, 0.04) 55%,
-        transparent 74%
       );
     }
 
     @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-      .torchlight {
+      .torchlight,
+      .artifact-glint-clip,
+      .forged-cta-glint-clip {
         display: none;
       }
     }
 
-    body[data-arena] .torchlight {
+    body[data-arena] .torchlight,
+    body[data-arena] .artifact-glint-clip,
+    body[data-arena] .forged-cta-glint-clip {
       display: none;
     }
 
@@ -1253,9 +1357,91 @@
       mix-blend-mode: screen;
     }
 
-    .artifact > *:not(.artifact-sheen) {
+    .artifact > *:not(.artifact-sheen):not(.artifact-glint-clip) {
       position: relative;
       z-index: 3;
+    }
+
+    /* Composite-only specular torch glint masked strictly to the 10px bronze/iron frame rail */
+    .artifact-glint-clip {
+      position: absolute;
+      inset: 0;
+      padding: 10px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+      -webkit-mask-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0);
+      -webkit-mask-clip: content-box, border-box;
+      -webkit-mask-origin: content-box, border-box;
+      -webkit-mask-composite: xor;
+      mask-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0);
+      mask-clip: content-box, border-box;
+      mask-origin: content-box, border-box;
+      mask-composite: exclude;
+      mix-blend-mode: color-dodge;
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    .artifact-glint-clip.is-lit {
+      opacity: 1;
+    }
+
+    .artifact-glint,
+    .forged-cta-glint {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 320px;
+      height: 320px;
+      margin: -160px 0 0 -160px;
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 222, 162, 0.42) 0%,
+        rgba(218, 162, 86, 0.18) 30%,
+        transparent 64%
+      );
+      will-change: transform;
+    }
+
+    body[data-power-light="frost"] .artifact-glint,
+    body[data-power-light="frost"] .forged-cta-glint {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(176, 232, 255, 0.46) 0%,
+        rgba(84, 170, 255, 0.2) 30%,
+        transparent 64%
+      );
+    }
+
+    body[data-power-light="storm"] .artifact-glint,
+    body[data-power-light="storm"] .forged-cta-glint {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(222, 236, 255, 0.46) 0%,
+        rgba(118, 164, 255, 0.2) 30%,
+        transparent 64%
+      );
+    }
+
+    body[data-power-light="astral"] .artifact-glint,
+    body[data-power-light="astral"] .forged-cta-glint {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(202, 192, 255, 0.46) 0%,
+        rgba(136, 114, 244, 0.2) 30%,
+        transparent 64%
+      );
+    }
+
+    body[data-power-light="ember"] .artifact-glint,
+    body[data-power-light="ember"] .forged-cta-glint {
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 198, 122, 0.48) 0%,
+        rgba(226, 114, 52, 0.22) 30%,
+        transparent 64%
+      );
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1263,18 +1449,12 @@
         box-shadow:
           inset 0 12px 30px rgba(0, 0, 0, 0.78),
           0 18px 48px rgba(0, 0, 0, 0.94),
-          0 0 32px color-mix(in oklch, var(--crafted) 18%, transparent);
+          0 0 26px color-mix(in oklch, var(--gold) 12%, transparent);
       }
 
       .artifact:hover h2 {
-        color: var(--crafted-bright);
-        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98), 0 0 14px color-mix(in oklch, var(--crafted) 45%, transparent);
-      }
-    }
-
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .artifact:hover .artifact-sheen {
-        animation: forge-sweep 860ms var(--ease-out) 1;
+        color: oklch(0.92 0.088 86);
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98), 0 0 12px color-mix(in oklch, var(--gold) 32%, transparent);
       }
     }
 
@@ -1387,6 +1567,7 @@
     /* Standalone forged bronze & sapphire-gem CTA resting on open stone below the plaque */
     .forged-cta {
       position: relative;
+      isolation: isolate;
       container-type: inline-size;
       display: flex;
       align-items: center;
@@ -1416,6 +1597,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
+      z-index: 2;
       opacity: 0;
       background-image:
         radial-gradient(1.55cqi 1.55cqi at 5.85% 50.07%, rgba(226, 248, 255, 0.98) 0%, rgba(92, 184, 255, 0.92) 52%, transparent 100%),
@@ -1424,6 +1606,28 @@
         radial-gradient(5.2cqi 5.2cqi at 93.92% 50.49%, rgba(62, 148, 255, 0.68) 0%, rgba(34, 92, 245, 0.28) 54%, transparent 100%);
       mix-blend-mode: screen;
       transition: opacity 200ms var(--ease-out);
+    }
+
+    /* Composite-only specular glint masked to the exact forged iron plate silhouette */
+    .forged-cta-glint-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      -webkit-mask-image: url("assets/button_plate.webp");
+      -webkit-mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-image: url("assets/button_plate.webp");
+      mask-size: 100% 100%;
+      mask-repeat: no-repeat;
+      mix-blend-mode: color-dodge;
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    .forged-cta-glint-clip.is-lit {
+      opacity: 0.28;
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1977,7 +2181,7 @@
         box-shadow: none;
       }
 
-      .torchlight, .sanctuary-floor-canvas, .sanctuary-canvas, .arena-exit, .ground-loot-layer, .vfx-layer, .artifact::before, .artifact-sheen, .crest-wrap, .masthead-rule, .blade-rule, .drop-anchor {
+      .torchlight, .artifact-glint-clip, .forged-cta-glint-clip, .sanctuary-floor-canvas, .sanctuary-canvas, .arena-exit, .ground-loot-layer, .vfx-layer, .artifact::before, .artifact-sheen, .crest-wrap, .masthead-rule, .blade-rule, .drop-anchor {
         display: none;
       }
 
@@ -1990,8 +2194,11 @@
   </style>
 </head>
 <body>
-  <div class="torchlight" id="torchlight" aria-hidden="true">
-    <div class="torchlight-core"></div>
+  <div class="torchlight torchlight-halo" id="torchlight-halo" aria-hidden="true">
+    <div class="torchlight-scale"><div class="torchlight-halo-core"></div></div>
+  </div>
+  <div class="torchlight torchlight-relief" id="torchlight-relief" aria-hidden="true">
+    <div class="torchlight-scale"><div class="torchlight-relief-core"></div></div>
   </div>
   <canvas class="sanctuary-floor-canvas" id="sanctuary-floor-canvas" width="0" height="0" hidden aria-hidden="true"></canvas>
   <canvas class="sanctuary-canvas" id="sanctuary-canvas" width="0" height="0" hidden aria-hidden="true"></canvas>
@@ -2098,6 +2305,9 @@
       <div class="featured-col">
         <aside class="artifact" id="artifact-card" data-loot="Crafted · Math Raiders" data-loot-tier="crafted">
           <div class="artifact-sheen" aria-hidden="true"></div>
+          <div class="artifact-glint-clip" id="artifact-glint-clip" aria-hidden="true">
+            <div class="artifact-glint" id="artifact-glint"></div>
+          </div>
           <div class="artifact-head">
             <h2>Math Raiders</h2>
             <span class="artifact-era">Alpha School</span>
@@ -2136,10 +2346,11 @@
 
         <a
           class="forged-cta"
+          id="forged-cta"
           href="./Campbell_Cao_Resume.pdf"
           data-loot="Unique · One-Page PDF"
           data-loot-tier="unique"
-        >View Résumé</a>
+        ><span class="forged-cta-glint-clip" id="cta-glint-clip" aria-hidden="true"><span class="forged-cta-glint" id="cta-glint"></span></span>View Résumé</a>
       </div>
     </div>
 
@@ -2211,28 +2422,102 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const EQUIP_KEY = "campbell_equipped_relic_v4";
 
-      /* 1. Spring-damped cursor Light Radius (GPU transform-only) */
-      const torch = document.getElementById("torchlight");
+      /* 1. Dual-inertia Diablo II Light Radius + specular metal glints (100% GPU composite) */
+      const torchHalo = document.getElementById("torchlight-halo");
+      const torchRelief = document.getElementById("torchlight-relief");
+      const artifactEl = document.getElementById("artifact-card");
+      const artifactGlintClip = document.getElementById("artifact-glint-clip");
+      const artifactGlint = document.getElementById("artifact-glint");
+      const ctaEl = document.getElementById("forged-cta");
+      const ctaGlintClip = document.getElementById("cta-glint-clip");
+      const ctaGlint = document.getElementById("cta-glint");
       let torchSnap = null;
-      if (torch && finePointer && !reducedMotion) {
+      if (torchHalo && torchRelief && finePointer && !reducedMotion) {
         let tx = window.innerWidth * 0.5;
         let ty = window.innerHeight * 0.28;
-        let cx = tx;
-        let cy = ty;
+        let rx = tx;
+        let ry = ty;
+        let hx = tx;
+        let hy = ty;
+        let flare = 1;
         let raf = 0;
+        let lastTime = 0;
+        let rectsDirty = true;
+        let artifactRect = null;
+        let ctaRect = null;
 
-        const step = () => {
+        const syncRects = () => {
+          if (!rectsDirty) return;
+          rectsDirty = false;
+          artifactRect = artifactEl ? artifactEl.getBoundingClientRect() : null;
+          ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
+        };
+
+        const markDirty = () => {
+          rectsDirty = true;
+        };
+        window.addEventListener("resize", markDirty, { passive: true });
+        window.addEventListener("scroll", markDirty, { passive: true });
+
+        const applyMetalGlint = (clip, glint, rect, px, py) => {
+          if (!clip || !glint || !rect) return;
+          const pad = 210;
+          const near =
+            px >= rect.left - pad &&
+            px <= rect.right + pad &&
+            py >= rect.top - pad &&
+            py <= rect.bottom + pad;
+          clip.classList.toggle("is-lit", near);
+          if (near) {
+            glint.style.transform = `translate3d(${(px - rect.left).toFixed(1)}px, ${(py - rect.top).toFixed(1)}px, 0)`;
+          }
+        };
+
+        const renderTorch = () => {
+          torchRelief.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${flare.toFixed(3)})`;
+          torchHalo.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0)`;
+          syncRects();
+          applyMetalGlint(artifactGlintClip, artifactGlint, artifactRect, rx, ry);
+          applyMetalGlint(ctaGlintClip, ctaGlint, ctaRect, rx, ry);
+        };
+
+        const step = (now) => {
           if (document.body.dataset.arena) {
             raf = 0;
+            lastTime = 0;
             return;
           }
-          cx += (tx - cx) * 0.14;
-          cy += (ty - cy) * 0.14;
-          torch.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-          if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
+          const dt = lastTime ? Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001)) : 0.016;
+          lastTime = now;
+
+          const prevRx = rx;
+          const prevRy = ry;
+          const reliefK = 1 - Math.exp(-dt * 14);
+          const haloK = 1 - Math.exp(-dt * 7.2);
+          rx += (tx - rx) * reliefK;
+          ry += (ty - ry) * reliefK;
+          hx += (tx - hx) * haloK;
+          hy += (ty - hy) * haloK;
+
+          const speed = Math.hypot(rx - prevRx, ry - prevRy) / dt;
+          const targetFlare = 1 + Math.min(0.075, speed * 0.000055);
+          flare += (targetFlare - flare) * (1 - Math.exp(-dt * 9));
+
+          renderTorch();
+
+          const settled =
+            Math.abs(tx - rx) < 0.25 &&
+            Math.abs(ty - ry) < 0.25 &&
+            Math.abs(tx - hx) < 0.25 &&
+            Math.abs(ty - hy) < 0.25 &&
+            Math.abs(flare - 1) < 0.002;
+          if (!settled) {
             raf = window.requestAnimationFrame(step);
           } else {
+            flare = 1;
+            renderTorch();
             raf = 0;
+            lastTime = 0;
           }
         };
 
@@ -2240,21 +2525,37 @@
           if (document.body.dataset.arena) return;
           tx = x;
           ty = y;
-          cx = x;
-          cy = y;
-          torch.classList.add("is-lit");
-          torch.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+          rx = x;
+          ry = y;
+          hx = x;
+          hy = y;
+          flare = 1.06;
+          torchHalo.classList.add("is-lit");
+          torchRelief.classList.add("is-lit");
+          renderTorch();
+          if (!raf) raf = window.requestAnimationFrame(step);
         };
 
         window.addEventListener("pointermove", (ev) => {
           if (document.body.dataset.arena) return;
           tx = ev.clientX;
           ty = ev.clientY;
-          if (!torch.classList.contains("is-lit")) torch.classList.add("is-lit");
-          if (!raf) raf = window.requestAnimationFrame(step);
+          if (!torchHalo.classList.contains("is-lit")) {
+            torchHalo.classList.add("is-lit");
+            torchRelief.classList.add("is-lit");
+          }
+          if (!raf) {
+            lastTime = 0;
+            raf = window.requestAnimationFrame(step);
+          }
         }, { passive: true });
 
-        document.addEventListener("mouseleave", () => torch.classList.remove("is-lit"));
+        document.addEventListener("mouseleave", () => {
+          torchHalo.classList.remove("is-lit");
+          torchRelief.classList.remove("is-lit");
+          if (artifactGlintClip) artifactGlintClip.classList.remove("is-lit");
+          if (ctaGlintClip) ctaGlintClip.classList.remove("is-lit");
+        });
       }
 
       /* 2. Footer status, Alt loot-label reveal, and saved Unique relic badge */
