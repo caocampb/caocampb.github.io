@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Campbell Cao</title>
   <meta name="description" content="Product engineer in Austin. Built Math Raiders at Alpha School." />
-  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="theme-color" content="#080807" />
   <link rel="canonical" href="https://caocampb.github.io/" />
 
   <meta property="og:type" content="website" />
@@ -22,12 +22,138 @@
   <meta name="twitter:description" content="Building software people want to come back to. Built Math Raiders at Alpha School." />
   <meta name="twitter:image" content="https://caocampb.github.io/og.png" />
 
+  <link rel="preload" href="fonts/cinzel_bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/charter_regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/charter_italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/charter_bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/stone_tile.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/frame_9slice.webp" as="image" type="image/webp" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1b18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f8f7f3'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230d0c0a' stroke='%23c9a55e' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23e5c682'%3EC%3C/text%3E%3C/svg%3E" />
+
   <style>
+    @property --ember-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @property --sheen-x {
+      syntax: "<percentage>";
+      initial-value: -35%;
+      inherits: false;
+    }
+
+    @keyframes ember-orbit {
+      from { --ember-angle: 0deg; }
+      to { --ember-angle: 360deg; }
+    }
+
+    @keyframes forge-sweep {
+      0% { --sheen-x: -35%; opacity: 0; }
+      18% { opacity: 1; }
+      82% { opacity: 0.9; }
+      100% { --sheen-x: 135%; opacity: 0; }
+    }
+
+    @keyframes cube-forge {
+      0% { transform: scale(1) rotate(0deg); }
+      22% { transform: scale(0.92) rotate(-7deg); }
+      48% { transform: scale(1.1) rotate(7deg); }
+      74% { transform: scale(1.04) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes unique-beam {
+      0% { opacity: 0; transform: translateX(-50%) scaleY(0.18); }
+      18% { opacity: 0.95; transform: translateX(-50%) scaleY(1); }
+      100% { opacity: 0; transform: translateX(-50%) scaleY(1.12); }
+    }
+
+    @keyframes teleport-ring {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.15); }
+    }
+
+    @keyframes teleport-bolt {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scaleY(0.25); }
+      35% { opacity: 0.9; transform: translate(-50%, -50%) scaleY(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scaleY(1.45); }
+    }
+
+    @keyframes ember-spark {
+      0% { opacity: 0.98; transform: translate3d(0, 0, 0) scale(1.1); }
+      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.15); }
+    }
+
+    @keyframes crest-hit {
+      0% { transform: translate3d(0, 0, 0) scale(1); filter: brightness(1.72) contrast(1.16) drop-shadow(0 0 18px rgba(255, 196, 118, 0.72)); }
+      28% { transform: translate3d(var(--hx, -3px), var(--hy, 2px), 0) scale(0.965); filter: brightness(1.22) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)); }
+      62% { transform: translate3d(calc(var(--hx, -3px) * -0.55), -1px, 0) scale(1.022); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes crest-crit {
+      0% { transform: translate3d(0, 0, 0) scale(1); filter: brightness(2.05) contrast(1.22) drop-shadow(0 0 26px rgba(255, 214, 130, 0.95)); }
+      22% { transform: translate3d(-5px, 2px, 0) scale(0.95); }
+      48% { transform: translate3d(4px, -2px, 0) scale(1.035); }
+      74% { transform: translate3d(-2px, 1px, 0) scale(0.99); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes kill-punch {
+      0% { transform: translate3d(0, 0, 0); }
+      24% { transform: translate3d(0, 2.5px, 0); }
+      54% { transform: translate3d(-1.5px, -1.5px, 0); }
+      80% { transform: translate3d(1px, 0.5px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes slash-arc {
+      0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--ang, -32deg)) scaleX(0.25) scaleY(0.6); }
+      26% { opacity: 0.98; transform: translate(-50%, -50%) rotate(var(--ang, -32deg)) scaleX(1.06) scaleY(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--ang, -32deg)) scaleX(1.32) scaleY(0.18); }
+    }
+
+    @keyframes dmg-pop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.68); }
+      18% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * 0.35), -18px) scale(1.18); }
+      42% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * 0.68), -32px) scale(0.98); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -26px) scale(0.88); }
+    }
+
+    @keyframes shatter-ring {
+      0% { opacity: 0.96; transform: translate(-50%, -50%) scale(0.18); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.5); }
+    }
+
+    @keyframes shard-burst {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--rot, 45deg)) scale(1.15); }
+      65% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--rot, 45deg) + 120deg)) scale(0.18); }
+    }
+
+    @keyframes fountain-drop-in {
+      0% { opacity: 0; transform: translateY(-18px) scale(0.86); }
+      64% { opacity: 1; transform: translateY(3px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @font-face {
+      font-family: "Cinzel";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("fonts/cinzel_medium.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Cinzel";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("fonts/cinzel_bold.woff2") format("woff2");
+    }
+
     @font-face {
       font-family: "Charter";
       font-style: normal;
@@ -52,23 +178,24 @@
       src: url("fonts/charter_bold.woff2") format("woff2");
     }
 
-    @font-face {
-      font-family: "Charter";
-      font-style: italic;
-      font-weight: 700;
-      font-display: swap;
-      src: url("fonts/charter_bold_italic.woff2") format("woff2");
-    }
-
     :root {
-      --paper: #f8f7f3;
-      --ink: #1c1b18;
-      --ink-muted: #5f5c54;
-      --ink-faint: #8a867c;
-      --rule: #e4e0d7;
-      --underline: #bfb9ab;
-      --selection-bg: #e9e3d4;
+      --abyss: oklch(0.11 0.004 65);
+      --parchment: oklch(0.845 0.032 82);
+      --bone-bright: oklch(0.95 0.015 84);
+      --ash: oklch(0.67 0.018 78);
+      --ash-dim: oklch(0.5 0.014 76);
+      --gold: oklch(0.76 0.095 82);
+      --gold-bright: oklch(0.87 0.092 85);
+      --gold-dim: oklch(0.52 0.068 78);
+      --unique: oklch(0.79 0.088 86);
+      --crafted: oklch(0.76 0.165 62);
+      --crafted-bright: oklch(0.84 0.165 65);
+      --d2-magic: oklch(0.69 0.155 268);
+      --crimson: oklch(0.42 0.145 27);
+      --crimson-bright: oklch(0.55 0.185 28);
+      --selection-bg: color-mix(in oklch, var(--gold) 28%, transparent);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: "Cinzel", "Charter", serif;
       --font-book: "Charter", serif;
     }
 
@@ -79,10 +206,10 @@
     }
 
     html {
-      background: var(--paper);
-      color: var(--ink);
+      background-color: var(--abyss);
+      color: var(--parchment);
       font-family: var(--font-book);
-      font-size: clamp(15.5px, 0.35vw + 14.2px, 18.5px);
+      font-size: clamp(15px, 0.34vw + 13.7px, 18.2px);
       line-height: 1.44;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -91,53 +218,614 @@
       font-kerning: normal;
       font-variant-ligatures: common-ligatures;
       font-variant-numeric: lining-nums;
-      -webkit-tap-highlight-color: rgba(28, 27, 24, 0.08);
+      -webkit-tap-highlight-color: color-mix(in oklch, var(--gold) 18%, transparent);
     }
 
     body {
-      background: var(--paper);
-      color: var(--ink);
+      min-height: 100vh;
+      background-color: var(--abyss);
+      background-image:
+        radial-gradient(ellipse 52% 24% at 50% 0%, color-mix(in oklch, var(--crimson) 22%, transparent), transparent 70%),
+        radial-gradient(ellipse 84% 72% at 50% 38%, rgba(255, 244, 220, 0.015) 0%, rgba(0, 0, 0, 0.88) 100%),
+        url("assets/stone_tile.webp");
+      background-size: 100% 100%, 100% 100%, 400px 400px;
+      background-repeat: no-repeat, no-repeat, repeat;
+      color: var(--parchment);
       font-family: var(--font-book);
+      overflow-x: clip;
+    }
+
+    /* GPU-composited Diablo II Light Radius (scales dynamically when Ring / SOJ is equipped) */
+    .torchlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 660px;
+      height: 660px;
+      margin: -330px 0 0 -330px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      mix-blend-mode: screen;
+      transition: opacity 420ms ease;
+      will-change: transform;
+    }
+
+    .torchlight-core {
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(232, 178, 92, 0.115) 0%,
+        rgba(196, 118, 48, 0.055) 28%,
+        rgba(148, 42, 24, 0.022) 52%,
+        transparent 72%
+      );
+      transform: scale(1);
+      transition: transform 380ms var(--ease-out), opacity 320ms ease;
+    }
+
+    .torchlight.is-lit {
+      opacity: 1;
+    }
+
+    /* Equipped Frostsphere: cool crystalline sapphire aura in torchlight */
+    body[data-power-light="frost"] .torchlight-core {
+      transform: scale(1.32);
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(136, 218, 255, 0.2) 0%,
+        rgba(64, 152, 255, 0.095) 30%,
+        transparent 72%
+      );
+    }
+
+    /* Equipped Storm Signet: Sanctuary gold + electric blue core */
+    body[data-power-light="storm"] .torchlight-core {
+      transform: scale(1.42);
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 224, 138, 0.22) 0%,
+        rgba(132, 162, 255, 0.105) 24%,
+        rgba(226, 168, 66, 0.07) 48%,
+        transparent 74%
+      );
+    }
+
+    /* Equipped Astral Relic: arcane blue shimmer in torchlight */
+    body[data-power-light="astral"] .torchlight-core {
+      transform: scale(1.26);
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(142, 176, 255, 0.17) 0%,
+        rgba(224, 176, 88, 0.07) 32%,
+        transparent 72%
+      );
+    }
+
+    /* Equipped Ember Pendant: warm molten ember firelight */
+    body[data-power-light="ember"] .torchlight-core {
+      transform: scale(1.38);
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 166, 78, 0.2) 0%,
+        rgba(218, 86, 36, 0.105) 30%,
+        rgba(148, 38, 18, 0.04) 55%,
+        transparent 74%
+      );
+    }
+
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .torchlight {
+        display: none;
+      }
+    }
+
+    body[data-arena] .torchlight {
+      display: none;
+    }
+
+    /* Single unified 120fps GPU canvas (0MB VRAM & 0% CPU when idle; zero full-screen CSS blend readback) */
+    .sanctuary-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    .sanctuary-canvas[hidden] {
+      display: none;
+    }
+
+    /* Page-reactive Diablo II spell responses (Frozen Orb frost, Chain Lightning surge, Meteor jolt) */
+    @keyframes meteor-jolt {
+      0% { transform: translate3d(0, 0, 0); }
+      24% { transform: translate3d(3px, 2px, 0); }
+      52% { transform: translate3d(-2.5px, -1.5px, 0); }
+      78% { transform: translate3d(1.5px, 1px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .masthead,
+    .chronicle,
+    .artifact,
+    .forged-cta,
+    footer {
+      transition: opacity 320ms var(--ease-out), box-shadow 260ms ease, filter 260ms ease;
+    }
+
+    body[data-arena="loot"] .masthead,
+    body[data-arena="loot"] .chronicle,
+    body[data-arena="loot"] .artifact,
+    body[data-arena="loot"] .forged-cta,
+    body[data-arena="loot"] footer {
+      opacity: 0.42;
+    }
+
+    body[data-arena="loot"] .crest-wrap {
+      opacity: 0.18;
+    }
+
+    .artifact.is-frosted,
+    .forged-cta.is-frosted {
+      box-shadow:
+        0 0 28px rgba(108, 206, 255, 0.44),
+        inset 0 0 24px rgba(154, 232, 255, 0.22);
+      filter: drop-shadow(0 0 12px rgba(96, 196, 255, 0.48));
+    }
+
+    .artifact.is-scorched,
+    .forged-cta.is-scorched {
+      box-shadow:
+        0 0 32px rgba(255, 118, 38, 0.56),
+        inset 0 0 26px rgba(255, 162, 68, 0.24);
+      filter: drop-shadow(0 0 14px rgba(246, 98, 28, 0.58));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .artifact.is-scorched,
+      .forged-cta.is-scorched {
+        animation: meteor-jolt 260ms var(--ease-out) 1;
+      }
+    }
+
+    a.is-shocked {
+      color: #dcf2ff;
+      text-decoration-color: #82c8ff;
+      text-shadow: 0 0 14px rgba(92, 178, 255, 0.95), 0 0 28px rgba(56, 122, 255, 0.72);
+    }
+
+    .artifact.is-shocked,
+    .forged-cta.is-shocked {
+      box-shadow:
+        0 0 30px rgba(92, 168, 255, 0.58),
+        inset 0 0 22px rgba(162, 214, 255, 0.26);
+      filter: drop-shadow(0 0 14px rgba(82, 152, 255, 0.62));
+    }
+
+    .artifact.is-warped,
+    .forged-cta.is-warped {
+      box-shadow:
+        0 0 30px rgba(188, 118, 255, 0.56),
+        inset 0 0 24px rgba(214, 174, 255, 0.24);
+      filter: drop-shadow(0 0 14px rgba(176, 98, 255, 0.62));
+    }
+
+    .arena-exit {
+      position: fixed;
+      top: max(1rem, env(safe-area-inset-top));
+      right: max(1.2rem, env(safe-area-inset-right));
+      z-index: 48;
+      padding: 0.24rem 0.58rem;
+      border: 1px solid color-mix(in oklch, var(--gold) 28%, transparent);
+      background-color: transparent;
+      background-image: linear-gradient(180deg, rgba(16, 15, 13, 0.84), rgba(8, 8, 7, 0.92));
+      color: var(--ash);
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .arena-exit[hidden] {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .arena-exit:hover {
+        color: var(--bone-bright);
+        border-color: var(--gold-bright);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .arena-exit {
+        top: max(0.6rem, env(safe-area-inset-top));
+        right: max(0.8rem, env(safe-area-inset-right));
+        padding: 0.18rem 0.48rem;
+        font-size: 0.54rem;
+      }
+
+      .loot-banner {
+        top: max(2.45rem, calc(env(safe-area-inset-top) + 1.9rem));
+      }
+
+      .loot-banner-title {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Physical Diablo II Ground Loot Layer (replaces web modal on boss kill) */
+    .ground-loot-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 47;
+      pointer-events: none;
+    }
+
+    .ground-loot-layer[hidden] {
+      display: none;
+    }
+
+    .loot-banner {
+      position: fixed;
+      top: max(1.35rem, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 420ms var(--ease-out);
+    }
+
+    .loot-banner.is-visible {
+      opacity: 1;
+    }
+
+    .loot-banner-title {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--unique);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 22px color-mix(in oklch, var(--unique) 50%, transparent);
+    }
+
+    .loot-banner-sub {
+      margin-top: 0.22rem;
+      font-size: 0.82rem;
+      font-style: italic;
+      white-space: nowrap;
+      color: var(--ash);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98);
+    }
+
+    .ground-plate {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 8.6rem;
+      padding: 0.26rem 0.68rem;
+      border: 1px solid color-mix(in oklch, var(--unique) 58%, transparent);
+      background-color: transparent;
+      background-image: linear-gradient(180deg, rgba(14, 12, 10, 0.94), rgba(5, 5, 4, 0.98));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.95), 0 0 18px color-mix(in oklch, var(--unique) 22%, transparent);
+      cursor: pointer;
+      touch-action: manipulation;
+      opacity: 0;
+      transition: opacity 240ms var(--ease-out), border-color 150ms ease, box-shadow 180ms ease, transform 180ms var(--ease-out);
+    }
+
+    /* Extend hover & click hitbox cleanly over the painted ground relic directly beneath the nameplate */
+    .ground-plate::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 84px;
+      height: 76px;
+      transform: translateX(-50%);
+    }
+
+    .ground-plate.is-visible {
+      opacity: 1;
+    }
+
+    .ground-plate-name {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--unique);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
+    }
+
+    .ground-plate-spell {
+      font-family: var(--font-display);
+      font-size: 0.54rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--d2-magic);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ground-plate:hover {
+        border-color: var(--gold-bright);
+        transform: translate(-50%, calc(-100% - 3px));
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.96), 0 0 26px color-mix(in oklch, var(--unique) 48%, transparent);
+      }
+
+      .ground-plate:hover .ground-plate-name {
+        color: var(--bone-bright);
+      }
+    }
+
+    .ground-inspect {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, calc(-100% - 14px));
+      pointer-events: none;
+      width: 15.2rem;
+      padding: 0.78rem 0.9rem 0.72rem;
+      border: 1px solid color-mix(in oklch, var(--unique) 62%, transparent);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% 0%, color-mix(in oklch, var(--unique) 18%, transparent), transparent 72%),
+        linear-gradient(180deg, rgba(12, 11, 9, 0.97), rgba(5, 5, 4, 0.99));
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.96), 0 0 28px color-mix(in oklch, var(--unique) 24%, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 150ms var(--ease-out);
+    }
+
+    .ground-inspect[hidden] {
+      display: none;
+    }
+
+    .ground-inspect.is-visible {
+      opacity: 1;
+    }
+
+    .ground-inspect-name {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--unique);
+    }
+
+    .ground-inspect-base {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-bottom: 0.2rem;
+    }
+
+    .ground-inspect-req {
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 0.34rem;
+    }
+
+    .ground-inspect-stats {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.12rem;
+    }
+
+    .ground-inspect-stats li {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--d2-magic);
+    }
+
+    /* Bounded ephemeral VFX layer for Soulstone strikes & Teleport flash */
+    .vfx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .fx-teleport-ring {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in oklch, var(--d2-magic) 88%, #ffffff);
+      background-image: radial-gradient(
+        circle,
+        rgba(186, 214, 255, 0.42) 0%,
+        rgba(116, 148, 255, 0.18) 42%,
+        transparent 72%
+      );
+      box-shadow: 0 0 28px color-mix(in oklch, var(--d2-magic) 85%, transparent);
+      animation: teleport-ring 420ms var(--ease-out) forwards;
+    }
+
+    .fx-teleport-bolt {
+      position: absolute;
+      width: 3px;
+      height: 120px;
+      background-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(220, 236, 255, 0.96) 50%,
+        transparent 100%
+      );
+      box-shadow: 0 0 18px rgba(132, 166, 255, 0.95);
+      animation: teleport-bolt 380ms var(--ease-out) forwards;
+    }
+
+    .fx-spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      margin: -2.5px 0 0 -2.5px;
+      border-radius: 50%;
+      background-image: radial-gradient(circle, #fff3cc 0%, var(--crafted-bright) 58%, transparent 100%);
+      box-shadow: 0 0 10px var(--crafted);
+      animation: ember-spark 460ms var(--ease-out) forwards;
+    }
+
+    .fx-spark.is-lightning {
+      background-image: radial-gradient(circle, #ffffff 0%, var(--d2-magic) 58%, transparent 100%);
+      box-shadow: 0 0 12px var(--d2-magic);
+    }
+
+    .fx-spark.is-crimson {
+      background-image: radial-gradient(circle, #ffe4b5 0%, var(--crimson-bright) 58%, transparent 100%);
+      box-shadow: 0 0 12px var(--crimson-bright);
+    }
+
+    .fx-shatter-ring {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1.5px solid var(--crafted-bright);
+      background-image: radial-gradient(
+        circle,
+        rgba(255, 206, 118, 0.44) 0%,
+        rgba(196, 44, 34, 0.24) 44%,
+        transparent 72%
+      );
+      box-shadow: 0 0 32px color-mix(in oklch, var(--crafted) 85%, transparent);
+      animation: shatter-ring 520ms var(--ease-out) forwards;
+    }
+
+    .fx-dmg {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--bone-bright);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98), 0 0 12px rgba(212, 48, 34, 0.8);
+      white-space: nowrap;
+      animation: dmg-pop 620ms var(--ease-out) forwards;
+    }
+
+    .fx-dmg.is-crit {
+      font-size: 1.14rem;
+      color: var(--crafted-bright);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98), 0 0 18px color-mix(in oklch, var(--crafted) 94%, transparent);
+    }
+
+    .fx-slash {
+      position: absolute;
+      width: 68px;
+      height: 3px;
+      border-radius: 50%;
+      background-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 214, 152, 0.94) 38%,
+        #ffffff 50%,
+        rgba(255, 166, 94, 0.9) 62%,
+        transparent 100%
+      );
+      box-shadow: 0 0 14px rgba(248, 166, 78, 0.9);
+      animation: slash-arc 210ms var(--ease-out) forwards;
+    }
+
+    .fx-slash.is-crit {
+      width: 92px;
+      height: 4px;
+      box-shadow: 0 0 22px rgba(255, 206, 108, 1);
+    }
+
+    .fx-shard {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      background-image: linear-gradient(135deg, #fff1cc 0%, var(--crimson-bright) 55%, #5c0d08 100%);
+      box-shadow: 0 0 10px color-mix(in oklch, var(--crimson-bright) 88%, transparent);
+      animation: shard-burst 540ms var(--ease-out) forwards;
+    }
+
+    .fx-shard.is-gold {
+      background-image: linear-gradient(135deg, #ffffff 0%, var(--crafted-bright) 58%, var(--gold-dim) 100%);
+      box-shadow: 0 0 12px color-mix(in oklch, var(--crafted) 92%, transparent);
     }
 
     ::selection {
       background: var(--selection-bg);
-      color: var(--ink);
-    }
-
-    main {
-      width: 100%;
-      max-width: 39.5rem;
-      margin: 0 auto;
-      padding:
-        clamp(3.5rem, 11vh, 6.2rem)
-        max(clamp(1.35rem, 6vw, 2.5rem), env(safe-area-inset-right))
-        max(clamp(3rem, 8vh, 4.5rem), env(safe-area-inset-bottom))
-        max(clamp(1.35rem, 6vw, 2.5rem), env(safe-area-inset-left));
+      color: var(--bone-bright);
     }
 
     a {
-      color: var(--ink);
+      color: var(--gold-bright);
       text-decoration: underline;
-      text-decoration-color: var(--underline);
+      text-decoration-color: color-mix(in oklch, var(--gold) 48%, transparent);
       text-decoration-thickness: 1px;
-      text-underline-offset: 0.19em;
+      text-underline-offset: 0.2em;
       text-decoration-skip-ink: auto;
-      transition: color 160ms var(--ease-out), text-decoration-color 160ms var(--ease-out);
+      touch-action: manipulation;
+      transition: color 150ms ease, text-decoration-color 150ms ease, text-shadow 150ms ease, opacity 120ms ease;
     }
 
     @media (hover: hover) and (pointer: fine) {
       a:hover {
-        color: var(--ink);
-        text-decoration-color: var(--ink);
+        color: oklch(0.95 0.075 88);
+        text-decoration-color: var(--gold-bright);
+        text-shadow: 0 0 14px color-mix(in oklch, var(--gold) 38%, transparent);
       }
     }
 
-    a:focus-visible {
-      outline: 1.5px solid var(--ink);
+    body[data-equipped="storm"] a {
+      text-shadow: 0 0 12px color-mix(in oklch, var(--unique) 28%, transparent);
+    }
+
+    a:active {
+      opacity: 0.78;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1.5px solid var(--gold-bright);
       outline-offset: 3px;
       border-radius: 2px;
-      text-decoration-color: var(--ink);
+    }
+
+    button {
+      text-align: left;
     }
 
     .nowrap {
@@ -148,219 +836,1504 @@
       text-wrap: pretty;
     }
 
-    header {
-      margin-bottom: 2.15rem;
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 62rem;
+      margin: 0 auto;
+      padding:
+        clamp(1.9rem, 4.8vh, 3.1rem)
+        max(clamp(1.25rem, 4.5vw, 2.4rem), env(safe-area-inset-right))
+        max(clamp(2.2rem, 5vh, 3.2rem), env(safe-area-inset-bottom))
+        max(clamp(1.25rem, 4.5vw, 2.4rem), env(safe-area-inset-left));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main.is-shatter-punch {
+        animation: kill-punch 180ms var(--ease-out) 1;
+      }
+    }
+
+    /* Centered wrought-iron soulstone crest + standalone chiseled nameplate */
+    .masthead {
+      text-align: center;
+      margin-bottom: clamp(2rem, 4.2vh, 2.8rem);
+    }
+
+    .crest-wrap {
+      position: relative;
+      display: inline-block;
+      width: min(100%, 20.5rem);
+      margin: 0 auto 1.05rem;
+    }
+
+    .crest-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: filter 240ms ease;
+    }
+
+    /* Clickable Diablo II Battle.net Chat Gem Easter egg right over the soulstone jewel */
+    .soulstone-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 58px;
+      height: 58px;
+      margin: -29px 0 0 -29px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      border-radius: 50%;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    .soulstone-btn::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      opacity: 0;
+      background-image: radial-gradient(circle, rgba(224, 72, 54, 0.65) 0%, transparent 72%);
+      mix-blend-mode: screen;
+      transition: opacity 220ms ease;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .soulstone-btn:hover::after {
+        opacity: 0.72;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .soulstone-btn:active {
+        transform: scale(0.92);
+      }
+    }
+
+    .crest-wrap[data-gem="active"] .crest-img {
+      filter: drop-shadow(0 0 18px rgba(176, 86, 232, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+    }
+
+    .crest-wrap[data-gem="active"] .soulstone-btn::after {
+      opacity: 0.95;
+      background-image: radial-gradient(circle, rgba(196, 118, 255, 0.85) 0%, transparent 72%);
+    }
+
+    .crest-wrap[data-gem="perfect"] .crest-img,
+    body[data-equipped="storm"] .crest-img {
+      filter: drop-shadow(0 0 24px rgba(242, 162, 62, 0.78)) drop-shadow(0 0 14px rgba(196, 118, 255, 0.52)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+    }
+
+    .crest-wrap[data-gem="perfect"] .soulstone-btn::after,
+    body[data-equipped="storm"] .soulstone-btn::after {
+      opacity: 1;
+      background-image: radial-gradient(circle, rgba(255, 206, 112, 0.96) 0%, rgba(154, 174, 255, 0.55) 45%, transparent 74%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .crest-wrap.is-hit .crest-img {
+        animation: crest-hit 180ms var(--ease-out) 1;
+      }
+
+      .crest-wrap.is-crit-hit .crest-img {
+        animation: crest-crit 230ms var(--ease-out) 1;
+      }
+    }
+
+    /* Escalating fracture heat glow as Soulstone HP drops */
+    .crest-wrap[data-heat="1"] .crest-img {
+      filter: drop-shadow(0 0 12px rgba(212, 54, 34, 0.42)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+    }
+
+    .crest-wrap[data-heat="2"] .crest-img {
+      filter: drop-shadow(0 0 18px rgba(236, 78, 38, 0.62)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+    }
+
+    .crest-wrap[data-heat="3"] .crest-img {
+      filter: drop-shadow(0 0 24px rgba(255, 134, 52, 0.82)) drop-shadow(0 0 10px rgba(255, 224, 140, 0.45)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+    }
+
+    /* Recessed forged gothic life trough with delayed ghost damage trail */
+    .soulstone-hp {
+      position: absolute;
+      left: 50%;
+      bottom: -0.44rem;
+      width: 7.8rem;
+      height: 6px;
+      padding: 1px;
+      overflow: hidden;
+      transform: translateX(-50%);
+      border: 1px solid color-mix(in oklch, var(--gold) 46%, transparent);
+      background-image: linear-gradient(180deg, rgba(6, 5, 5, 0.98), rgba(14, 12, 10, 0.98));
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.96),
+        inset 0 1px 2px rgba(0, 0, 0, 0.96),
+        0 0 0 1px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .soulstone-hp.is-visible {
+      opacity: 1;
+    }
+
+    .soulstone-hp.is-killed {
+      border-color: var(--crafted-bright);
+      box-shadow: 0 0 16px color-mix(in oklch, var(--crafted-bright) 75%, transparent);
+    }
+
+    .soulstone-hp-ghost {
+      position: absolute;
+      inset: 1px;
+      transform-origin: left center;
+      transform: scaleX(1);
+      background-image: linear-gradient(90deg, #f8d49a 0%, #fff4dc 100%);
+      transition: transform 340ms var(--ease-out) 130ms;
+    }
+
+    .soulstone-hp-fill {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform: scaleX(1);
+      background-image:
+        linear-gradient(180deg, rgba(255, 224, 186, 0.36) 0%, transparent 52%),
+        linear-gradient(90deg, #6e0f0c 0%, #c62419 64%, #f46c30 100%);
+      box-shadow: 0 0 8px color-mix(in oklch, var(--crimson-bright) 72%, transparent);
+      transition: transform 70ms var(--ease-out);
     }
 
     h1 {
-      font-family: var(--font-book);
-      font-size: 1.24rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
       font-weight: 700;
-      letter-spacing: -0.005em;
-      color: var(--ink);
-      line-height: 1.25;
-      text-wrap: balance;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 0%, #ede6d8 52%, #ab9b7e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.98));
+    }
+
+    .masthead-rule {
+      height: 1px;
+      margin-top: 1.35rem;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in oklch, var(--gold) 34%, transparent) 22%,
+        color-mix(in oklch, var(--gold) 44%, transparent) 50%,
+        color-mix(in oklch, var(--gold) 34%, transparent) 78%,
+        transparent 100%
+      );
+    }
+
+    /* Tight single-screen two-column spread: left chronicle, right Math Raiders plaque + Résumé */
+    .columns {
+      display: grid;
+      grid-template-columns: 1.34fr 1fr;
+      gap: 2.25rem clamp(1.75rem, 3.6vw, 3.2rem);
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .columns {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+      }
+    }
+
+    .chronicle {
+      padding-top: 0.55rem;
     }
 
     .lead p + p {
       margin-top: 0.68rem;
     }
 
-    .lead em {
-      font-style: italic;
+    .lead-opening {
+      color: var(--bone-bright);
     }
 
-    .columns {
-      display: grid;
-      grid-template-columns: 1.48fr 1fr;
-      gap: 2.5rem 2.75rem;
-      margin-top: 3rem;
+    /* Flat 2D copperplate woodcut illuminated B printed directly onto dark stone */
+    .dropcap {
+      float: left;
+      display: block;
+      width: 3.74rem;
+      height: 3.74rem;
+      margin: 0.16rem 0.82rem 0 0;
+      background: url("assets/illuminated_b.webp") center / 100% 100% no-repeat;
+      mix-blend-mode: lighten;
+      color: transparent;
+      font-size: 0.1px;
+      line-height: 0;
+      user-select: text;
     }
 
-    @media (max-width: 600px) {
-      .columns {
-        grid-template-columns: 1fr;
-        gap: 2.25rem;
-      }
+    .blade-rule {
+      display: block;
+      width: 100%;
+      height: 14px;
+      margin: 2rem 0 1.85rem;
+    }
+
+    .section + .section {
+      margin-top: 1.85rem;
     }
 
     h2 {
-      font-family: var(--font-book);
-      font-size: 0.76rem;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      margin-bottom: 1.05rem;
+      letter-spacing: 0.12em;
+      color: var(--bone-bright);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+      margin-bottom: 0.62rem;
       line-height: 1.3;
     }
 
+    .connect-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.72rem;
+      margin-top: 0.58rem;
+      font-size: 0.94rem;
+    }
+
+    .connect-links a {
+      padding-block: 0.18rem;
+    }
+
+    .sep {
+      color: var(--crimson-bright);
+      font-size: 0.52rem;
+      text-shadow: 0 0 6px color-mix(in oklch, var(--crimson-bright) 60%, transparent);
+    }
+
+    /* Right column: Dedicated Math Raiders plaque + standalone forged Résumé button */
+    .featured-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .artifact {
+      position: relative;
+      isolation: isolate;
+      padding: 1.65rem 1.75rem 1.6rem;
+      background-image:
+        radial-gradient(ellipse 85% 50% at 50% 0%, color-mix(in oklch, var(--gold) 9%, transparent), transparent 65%),
+        linear-gradient(180deg, rgba(16, 15, 13, 0.95) 0%, rgba(7, 7, 6, 0.98) 100%);
+      box-shadow:
+        inset 0 12px 30px rgba(0, 0, 0, 0.78),
+        0 18px 46px rgba(0, 0, 0, 0.92);
+      transition: box-shadow 220ms ease;
+    }
+
+    .artifact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-style: solid;
+      border-color: transparent;
+      border-width: 24px;
+      border-image-source: url("assets/frame_9slice.webp");
+      border-image-slice: 164;
+      border-image-repeat: round;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .artifact-sheen {
+      position: absolute;
+      inset: 4px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background-image: linear-gradient(
+        112deg,
+        transparent calc(var(--sheen-x) - 18%),
+        color-mix(in oklch, var(--crafted-bright) 16%, transparent) var(--sheen-x),
+        transparent calc(var(--sheen-x) + 18%)
+      );
+      mix-blend-mode: screen;
+    }
+
+    .artifact > *:not(.artifact-sheen) {
+      position: relative;
+      z-index: 3;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .artifact:hover {
+        box-shadow:
+          inset 0 12px 30px rgba(0, 0, 0, 0.78),
+          0 18px 48px rgba(0, 0, 0, 0.94),
+          0 0 32px color-mix(in oklch, var(--crafted) 18%, transparent);
+      }
+
+      .artifact:hover h2 {
+        color: var(--crafted-bright);
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98), 0 0 14px color-mix(in oklch, var(--crafted) 45%, transparent);
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .artifact:hover .artifact-sheen {
+        animation: forge-sweep 860ms var(--ease-out) 1;
+      }
+    }
+
+    .artifact.is-transmuted {
+      box-shadow:
+        inset 0 0 42px color-mix(in oklch, var(--crafted) 22%, transparent),
+        0 18px 54px rgba(0, 0, 0, 0.96),
+        0 0 40px color-mix(in oklch, var(--crafted) 34%, transparent);
+    }
+
+    .artifact.is-warded {
+      box-shadow:
+        inset 0 0 36px color-mix(in oklch, var(--crimson-bright) 28%, transparent),
+        0 18px 52px rgba(0, 0, 0, 0.96),
+        0 0 36px color-mix(in oklch, var(--crafted-bright) 42%, transparent);
+    }
+
+    .artifact.is-transmuted h2 {
+      color: var(--crafted-bright);
+      text-shadow: 0 0 18px color-mix(in oklch, var(--crafted) 75%, transparent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .artifact.is-transmuted .artifact-sheen {
+        animation: forge-sweep 760ms var(--ease-out) 1;
+      }
+    }
+
+    .artifact-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.68rem;
+    }
+
+    .artifact h2 {
+      font-size: 0.98rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.11em;
+      margin-bottom: 0;
+      transition: color 180ms ease, text-shadow 180ms ease;
+    }
+
+    .artifact-era {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--ash);
+      white-space: nowrap;
+    }
+
+    .stats {
+      list-style: none;
+      padding-bottom: 0.82rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid color-mix(in oklch, var(--gold) 26%, transparent);
+    }
+
+    .stats li {
+      font-size: 0.89rem;
+      line-height: 1.44;
+      color: var(--bone-bright);
+    }
+
+    .stats li + li {
+      margin-top: 0.2rem;
+    }
+
+    .item {
+      position: relative;
+      padding-left: 1rem;
+    }
+
     .item + .item {
-      margin-top: 1.15rem;
+      margin-top: 0.74rem;
+    }
+
+    .item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 5px;
+      height: 5px;
+      background-image: linear-gradient(135deg, var(--crimson-bright), #480b07);
+      border: 1px solid var(--gold-dim);
+      transform: rotate(45deg);
+      box-shadow: 0 0 6px color-mix(in oklch, var(--crimson-bright) 58%, transparent);
+      transition: transform 160ms var(--ease-out), box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .item:hover::before {
+        border-color: var(--crafted-bright);
+        box-shadow: 0 0 11px color-mix(in oklch, var(--crafted) 92%, transparent);
+        transform: rotate(45deg) scale(1.22);
+      }
     }
 
     .item-title {
       display: block;
-      font-size: 0.98rem;
-      line-height: 1.35;
-      margin-bottom: 0.16rem;
+      font-size: 0.95rem;
+      line-height: 1.32;
+      margin-bottom: 0.12rem;
+      color: var(--bone-bright);
     }
 
     .item-desc {
-      font-size: 0.92rem;
-      line-height: 1.43;
-      color: var(--ink-muted);
+      font-size: 0.86rem;
+      line-height: 1.42;
+      color: var(--ash);
     }
 
     .item-desc a {
-      color: var(--ink-muted);
-      text-decoration-color: var(--underline);
+      color: var(--gold-bright);
+    }
+
+    /* Standalone forged bronze & sapphire-gem CTA resting on open stone below the plaque */
+    .forged-cta {
+      position: relative;
+      container-type: inline-size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 640 / 177;
+      padding: 0 2.2rem;
+      text-decoration: none;
+      touch-action: manipulation;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-box-trim: trim-both;
+      text-box-edge: cap alphabetic;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+      background: url("assets/button_plate.webp") center / 100% 100% no-repeat;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.92));
+      transition: transform 160ms var(--ease-out), filter 180ms ease, color 180ms ease, opacity 120ms ease;
+    }
+
+    /* Dual sapphire gem ignition locked to exact button_plate.webp gem centroids (5.85%, 93.92%) */
+    .forged-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background-image:
+        radial-gradient(1.55cqi 1.55cqi at 5.85% 50.07%, rgba(226, 248, 255, 0.98) 0%, rgba(92, 184, 255, 0.92) 52%, transparent 100%),
+        radial-gradient(5.2cqi 5.2cqi at 5.85% 50.07%, rgba(62, 148, 255, 0.68) 0%, rgba(34, 92, 245, 0.28) 54%, transparent 100%),
+        radial-gradient(1.55cqi 1.55cqi at 93.92% 50.49%, rgba(226, 248, 255, 0.98) 0%, rgba(92, 184, 255, 0.92) 52%, transparent 100%),
+        radial-gradient(5.2cqi 5.2cqi at 93.92% 50.49%, rgba(62, 148, 255, 0.68) 0%, rgba(34, 92, 245, 0.28) 54%, transparent 100%);
+      mix-blend-mode: screen;
+      transition: opacity 200ms var(--ease-out);
     }
 
     @media (hover: hover) and (pointer: fine) {
-      .item-desc a:hover {
-        color: var(--ink);
-        text-decoration-color: var(--ink);
+      .forged-cta:hover {
+        color: oklch(0.96 0.08 88);
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98), 0 0 14px color-mix(in oklch, var(--gold) 58%, transparent);
+        filter: brightness(1.13) contrast(1.04) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.96));
+      }
+
+      .forged-cta:hover::before {
+        opacity: 1;
       }
     }
 
-    .section {
-      margin-top: 3rem;
+    .forged-cta:focus-visible::before {
+      opacity: 1;
     }
 
-    .section p + p {
-      margin-top: 0.68rem;
+    .forged-cta:active {
+      opacity: 0.96;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .forged-cta:active {
+        transform: scale(0.975);
+      }
+    }
+
+    /* Classic Diablo II Hold-Alt ground-loot nameplates (zero clutter when Alt is up) */
+    [data-loot] {
+      position: relative;
+    }
+
+    [data-loot]::after {
+      content: attr(data-loot);
+      position: absolute;
+      top: -1.55rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 0.14rem 0.48rem;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 20;
+      border: 1px solid color-mix(in oklch, var(--gold) 45%, transparent);
+      background-image: linear-gradient(180deg, rgba(10, 9, 8, 0.95), rgba(6, 5, 5, 0.98));
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.92);
+      transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    [data-loot-tier="crafted"]::after {
+      color: var(--crafted-bright);
+      border-color: color-mix(in oklch, var(--crafted) 65%, transparent);
+      text-shadow: 0 0 10px color-mix(in oklch, var(--crafted) 45%, transparent);
+    }
+
+    [data-loot-tier="unique"]::after {
+      color: var(--unique);
+      border-color: color-mix(in oklch, var(--unique) 65%, transparent);
+    }
+
+    [data-loot-tier="magic"]::after {
+      color: var(--d2-magic);
+      border-color: color-mix(in oklch, var(--d2-magic) 58%, transparent);
+    }
+
+    body.show-loot [data-loot]::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .connect-links[data-loot]::after {
+      top: calc(100% + 0.38rem);
+      left: 0;
+      transform: translateY(-4px);
+    }
+
+    body.show-loot .connect-links[data-loot]::after {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     footer {
+      position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      margin-top: 3.5rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--rule);
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      margin-top: 2.5rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid color-mix(in oklch, var(--gold) 22%, transparent);
       font-family: var(--font-book);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-style: italic;
-      color: var(--ink-faint);
+      color: var(--ash-dim);
+    }
+
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    #gem-status {
+      transition: color 200ms ease;
+    }
+
+    #gem-status.is-gem {
+      color: var(--crafted-bright);
+    }
+
+    #gem-status.is-unique {
+      color: var(--unique);
+    }
+
+    /* Floating Diablo II Ground-Loot Drop & Stone-of-Jordan Tooltip (zero modal wall) */
+    .drop-anchor {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .ground-loot-tray {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 0.85rem);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+      pointer-events: none;
+    }
+
+    .ground-loot-tray[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .ground-loot-tray {
+        position: fixed;
+        left: 50%;
+        right: auto;
+        bottom: max(1.1rem, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        align-items: center;
+      }
+    }
+
+    /* Vertical golden Diablo II: Resurrected loot pillar on Unique drops */
+    .unique-pillar {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 58px;
+      height: 290px;
+      pointer-events: none;
+      transform-origin: bottom center;
+      background-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        color-mix(in oklch, var(--unique) 22%, transparent) 48%,
+        color-mix(in oklch, var(--gold-bright) 64%, transparent) 100%
+      );
+      filter: blur(5px);
+      opacity: 0;
+    }
+
+    .unique-pillar.is-firing {
+      animation: unique-beam 960ms var(--ease-out) 1;
+    }
+
+    /* Authentic Diablo II floating Stone-of-Jordan item tooltip card */
+    .loot-tooltip {
+      position: relative;
+      isolation: isolate;
+      width: min(88vw, 21.5rem);
+      padding: 1rem 1.05rem 0.88rem;
+      pointer-events: auto;
+      background-image:
+        radial-gradient(ellipse 76% 48% at 50% 18%, color-mix(in oklch, var(--crafted) 13%, transparent), transparent 72%),
+        linear-gradient(180deg, rgba(8, 8, 8, 0.99) 0%, rgba(4, 4, 4, 1) 100%);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.96), inset 0 0 24px rgba(0, 0, 0, 0.84);
+      overflow: hidden;
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(6px) scale(0.975);
+      transition: opacity 190ms var(--ease-out), transform 190ms var(--ease-out), filter 190ms var(--ease-out);
+    }
+
+    .loot-tooltip.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+
+    .loot-tooltip[data-tier="unique"] {
+      background-image:
+        radial-gradient(ellipse 76% 48% at 50% 18%, color-mix(in oklch, var(--unique) 15%, transparent), transparent 72%),
+        linear-gradient(180deg, rgba(8, 8, 8, 0.99) 0%, rgba(4, 4, 4, 1) 100%);
+    }
+
+    /* Rotating 2026 @property conic forged border shimmer */
+    .loot-tooltip::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      pointer-events: none;
+      background-image: conic-gradient(
+        from var(--ember-angle),
+        color-mix(in oklch, var(--crafted) 24%, transparent) 0deg,
+        color-mix(in oklch, var(--crafted-bright) 82%, transparent) 55deg,
+        color-mix(in oklch, var(--crafted) 24%, transparent) 125deg,
+        color-mix(in oklch, var(--gold-dim) 32%, transparent) 240deg,
+        color-mix(in oklch, var(--crafted) 24%, transparent) 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .loot-tooltip[data-tier="unique"]::before {
+      background-image: conic-gradient(
+        from var(--ember-angle),
+        color-mix(in oklch, var(--unique) 26%, transparent) 0deg,
+        color-mix(in oklch, var(--gold-bright) 86%, transparent) 55deg,
+        color-mix(in oklch, var(--unique) 26%, transparent) 125deg,
+        color-mix(in oklch, var(--gold-dim) 30%, transparent) 240deg,
+        color-mix(in oklch, var(--unique) 26%, transparent) 360deg
+      );
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .loot-tooltip.is-visible::before {
+        animation: ember-orbit 9s linear infinite;
+      }
+    }
+
+    .loot-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background-image: linear-gradient(
+        112deg,
+        transparent calc(var(--sheen-x) - 22%),
+        color-mix(in oklch, var(--crafted-bright) 34%, transparent) var(--sheen-x),
+        transparent calc(var(--sheen-x) + 22%)
+      );
+      mix-blend-mode: screen;
+    }
+
+    .loot-tooltip[data-tier="unique"] .loot-sheen {
+      background-image: linear-gradient(
+        112deg,
+        transparent calc(var(--sheen-x) - 22%),
+        color-mix(in oklch, var(--gold-bright) 38%, transparent) var(--sheen-x),
+        transparent calc(var(--sheen-x) + 22%)
+      );
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .loot-tooltip.is-flash .loot-sheen {
+        animation: forge-sweep 680ms var(--ease-out) 1;
+      }
+    }
+
+    .loot-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .loot-art {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      margin-bottom: 0.45rem;
+      filter: drop-shadow(0 0 14px color-mix(in oklch, var(--crafted) 44%, transparent)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.95));
+    }
+
+    .loot-tooltip[data-tier="unique"] .loot-art {
+      filter: drop-shadow(0 0 18px color-mix(in oklch, var(--unique) 54%, transparent)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.95));
+    }
+
+    .loot-name {
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: var(--crafted-bright);
+      text-shadow: 0 0 12px color-mix(in oklch, var(--crafted) 42%, transparent);
+    }
+
+    .loot-tooltip[data-tier="unique"] .loot-name {
+      color: var(--unique);
+      text-shadow: 0 0 14px color-mix(in oklch, var(--unique) 48%, transparent);
+    }
+
+    .loot-base {
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crafted);
+      margin-top: 0.06rem;
+    }
+
+    .loot-tooltip[data-tier="unique"] .loot-base {
+      color: var(--unique);
+    }
+
+    .loot-req {
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--bone-bright);
+      margin-top: 0.2rem;
+      margin-bottom: 0.36rem;
+    }
+
+    .loot-stats {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.14rem;
+    }
+
+    .loot-stats li {
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.38;
+      color: var(--d2-magic);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
+    }
+
+    @media (max-width: 460px) {
+      .loot-stats li {
+        font-size: 0.62rem;
+        letter-spacing: 0.03em;
+      }
+    }
+
+    .loot-tooltip-actions {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      margin-top: 0.72rem;
+      padding-top: 0.62rem;
+      border-top: 1px solid color-mix(in oklch, var(--gold) 20%, transparent);
+    }
+
+    .loot-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.3rem 0.95rem;
+      border: 1px solid color-mix(in oklch, var(--unique) 62%, transparent);
+      background-color: transparent;
+      background-image: linear-gradient(180deg, rgba(26, 22, 15, 0.9), rgba(11, 9, 8, 0.98));
+      color: var(--unique);
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 150ms ease, color 150ms ease, box-shadow 180ms ease, transform 140ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .loot-btn:hover {
+        border-color: var(--gold-bright);
+        color: var(--bone-bright);
+        box-shadow: 0 0 16px color-mix(in oklch, var(--unique) 36%, transparent);
+      }
+    }
+
+    /* Equipped item badge resting quietly in the footer */
+    .equipped-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.18rem 0.52rem 0.18rem 0.3rem;
+      border: 1px solid color-mix(in oklch, var(--crafted) 44%, transparent);
+      background-color: transparent;
+      background-image: linear-gradient(180deg, rgba(22, 16, 11, 0.82), rgba(10, 8, 7, 0.92));
+      color: var(--crafted-bright);
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 160ms ease, box-shadow 180ms ease, transform 140ms var(--ease-out);
+    }
+
+    .equipped-chip[hidden] {
+      display: none;
+    }
+
+    .equipped-chip[data-tier="unique"] {
+      color: var(--unique);
+      border-color: color-mix(in oklch, var(--unique) 50%, transparent);
+    }
+
+    .equipped-chip img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px color-mix(in oklch, var(--crafted) 45%, transparent));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .equipped-chip:hover {
+        border-color: var(--crafted-bright);
+        box-shadow: 0 0 16px color-mix(in oklch, var(--crafted) 30%, transparent);
+      }
+
+      .equipped-chip[data-tier="unique"]:hover {
+        border-color: var(--gold-bright);
+        box-shadow: 0 0 16px color-mix(in oklch, var(--unique) 32%, transparent);
+      }
+    }
+
+    /* Quiet tucked-away 1-click Horadric Cube relic trigger in the colophon */
+    .cube-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.2rem 0.52rem 0.2rem 0.3rem;
+      border: 1px solid color-mix(in oklch, var(--gold) 24%, transparent);
+      background-color: transparent;
+      background-image: linear-gradient(180deg, rgba(20, 18, 16, 0.68), rgba(10, 9, 8, 0.84));
+      color: var(--ash);
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 150ms ease, border-color 150ms ease, box-shadow 180ms ease, transform 140ms var(--ease-out);
+    }
+
+    .cube-trigger-art {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+      transition: filter 180ms ease, transform 180ms var(--ease-out);
+    }
+
+    .cube-trigger.is-forging {
+      border-color: var(--crafted-bright);
+      color: var(--crafted-bright);
+      box-shadow: 0 0 22px color-mix(in oklch, var(--crafted) 45%, transparent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cube-trigger.is-forging .cube-trigger-art {
+        animation: cube-forge 230ms var(--ease-out) 1;
+        filter: drop-shadow(0 0 12px color-mix(in oklch, var(--crafted-bright) 92%, transparent));
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cube-trigger:hover {
+        color: var(--crafted-bright);
+        border-color: color-mix(in oklch, var(--crafted) 58%, transparent);
+        box-shadow: 0 0 16px color-mix(in oklch, var(--crafted) 24%, transparent);
+      }
+
+      .cube-trigger:hover .cube-trigger-art {
+        filter: drop-shadow(0 0 8px color-mix(in oklch, var(--crafted) 70%, transparent));
+        transform: scale(1.08);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cube-trigger:active,
+      .equipped-chip:active,
+      .loot-btn:active {
+        transform: scale(0.96);
+      }
     }
 
     @media print {
-      :root {
-        --paper: #ffffff;
-        --ink: #000000;
-        --ink-muted: #333333;
-        --ink-faint: #555555;
-        --rule: #cccccc;
+      body, .artifact {
+        background: #ffffff;
+        color: #000000;
+        box-shadow: none;
       }
 
-      main {
-        padding: 0;
+      .torchlight, .sanctuary-canvas, .arena-exit, .ground-loot-layer, .vfx-layer, .artifact::before, .artifact-sheen, .crest-wrap, .masthead-rule, .blade-rule, .drop-anchor {
+        display: none;
+      }
+
+      h1 {
+        background: none;
+        color: #000000;
+        filter: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="torchlight" id="torchlight" aria-hidden="true">
+    <div class="torchlight-core"></div>
+  </div>
+  <canvas class="sanctuary-canvas" id="sanctuary-canvas" width="0" height="0" hidden aria-hidden="true"></canvas>
+  <div class="vfx-layer" id="vfx-layer" aria-hidden="true"></div>
+  <button class="arena-exit" id="arena-exit" type="button" hidden>Esc · Clear</button>
+
+  <div class="ground-loot-layer" id="ground-loot-layer" hidden aria-live="polite">
+    <div class="loot-banner" id="loot-banner">
+      <div class="loot-banner-title">Relics Dropped</div>
+      <p class="loot-banner-sub" id="loot-banner-sub">Hover to inspect · Click to equip · Cast on dark stone.</p>
+    </div>
+    <div id="ground-plates-host"></div>
+    <div class="ground-inspect" id="ground-inspect" hidden>
+      <div class="ground-inspect-name" id="gi-name">The Oculus</div>
+      <div class="ground-inspect-base" id="gi-base">Swirling Crystal</div>
+      <div class="ground-inspect-req" id="gi-req">Required Level: 42</div>
+      <ul class="ground-inspect-stats" id="gi-stats"></ul>
+    </div>
+  </div>
+
   <main>
-    <header>
+    <header class="masthead">
+      <div class="crest-wrap" id="crest-wrap" data-gem="idle">
+        <img
+          class="crest-img"
+          src="assets/crest_divider.webp"
+          width="900"
+          height="231"
+          fetchpriority="high"
+          alt=""
+          aria-hidden="true"
+        />
+        <button
+          class="soulstone-btn"
+          id="soulstone-btn"
+          type="button"
+          aria-label="Strike Sanctuary soulstone"
+        ></button>
+        <div class="soulstone-hp" id="soulstone-hp" aria-hidden="true">
+          <div class="soulstone-hp-ghost" id="soulstone-hp-ghost"></div>
+          <div class="soulstone-hp-fill" id="soulstone-hp-fill"></div>
+        </div>
+      </div>
       <h1>Campbell Cao</h1>
+      <div class="masthead-rule" aria-hidden="true"></div>
     </header>
 
-    <div class="lead">
-      <p>
-        <em>Building software people want to come back to.</em> Most recently, I
-        <span class="nowrap">solo-built</span> and ran Math Raiders at Alpha School, their
-        production <span class="nowrap">real-time</span> multiplayer <span class="nowrap">math-fact</span>
-        fluency game used by thousands of <span class="nowrap">K–8</span> students across private
-        and public schools.
-      </p>
-      <p>
-        Worksheets work, they’re just boring. The goal with Math Raiders was the same real math
-        mastery, wrapped in <span class="nowrap">co-op</span> boss battles and snappy feel so kids
-        actually want to do it and start seeing themselves as math people.
-      </p>
-    </div>
-
     <div class="columns">
-      <section>
-        <h2>Math Raiders</h2>
-
-        <div class="item">
-          <div class="item-title">
-            <a href="https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s">Alpha livestream</a>
-          </div>
-          <p class="item-desc">
-            Dr. Zach Groshell on kids loving Math Raiders (<span class="nowrap">1:12:48–1:14:23</span>).
+      <div class="chronicle">
+        <div class="lead">
+          <p>
+            <span class="dropcap">B</span><span class="lead-opening">uilding software people want to come back to.</span>
+            Most recently, I <span class="nowrap">solo-built</span> and ran Math Raiders at Alpha
+            School, a <span class="nowrap">real-time</span> multiplayer math game used by
+            <span class="nowrap">K–12</span> students across private and public schools.
+          </p>
+          <p>
+            Worksheets work, they’re just boring. I wanted the same real math mastery wrapped in
+            <span class="nowrap">co-op</span> boss battles and snappy feel so kids actually want to
+            play.
           </p>
         </div>
 
-        <div class="item">
-          <div class="item-title">Live gameplay</div>
-          <p class="item-desc">
-            Kindergartener clips shared by <a class="nowrap" href="https://x.com/Austen/status/2116382500524036526">Austen Allred</a> and <a class="nowrap" href="https://x.com/nateliason/status/2121018306303775069">Nat Eliason</a>.
+        <svg class="blade-rule" viewBox="0 0 500 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="7" x2="234" y2="7" stroke="#302d28" stroke-width="1"/>
+          <line x1="266" y1="7" x2="500" y2="7" stroke="#302d28" stroke-width="1"/>
+          <line x1="130" y1="7" x2="234" y2="7" stroke="#856b3d" stroke-width="1"/>
+          <line x1="266" y1="7" x2="370" y2="7" stroke="#856b3d" stroke-width="1"/>
+          <path d="M244 7L250 2L256 7L250 12L244 7Z" fill="#8b1c15" stroke="#c9a55e" stroke-width="1"/>
+        </svg>
+
+        <section class="section">
+          <h2>Now</h2>
+          <p>
+            Taking a breather in Austin and thinking about what to build next. AI agents handle the
+            implementation so I can focus on architecture and how it feels, the part you still
+            cannot automate.
           </p>
-        </div>
+        </section>
 
-        <div class="item">
-          <div class="item-title">
-            <a href="https://x.com/robfig/status/1991586322511982860">Parent playtest</a>
-          </div>
-          <p class="item-desc">
-            Early parent feedback and live iteration in public replies.
+        <section class="section">
+          <h2>Connect</h2>
+          <p>
+            Reach me at <a href="mailto:campbellcao@gmail.com">campbellcao@gmail.com</a>.
           </p>
-        </div>
-      </section>
-
-      <section>
-        <h2>Elsewhere</h2>
-
-        <div class="item">
-          <div class="item-title">
-            <a href="./Campbell_Cao_Resume.pdf">Résumé</a>
-          </div>
-          <p class="item-desc">One-page PDF.</p>
-        </div>
-
-        <div class="item">
-          <div class="item-title">
+          <div class="connect-links" data-loot="Waypoints · X · GitHub · LinkedIn" data-loot-tier="magic">
+            <a href="https://x.com/bluelightct">X</a>
+            <span class="sep" aria-hidden="true">◆</span>
             <a href="https://github.com/caocampb">GitHub</a>
-          </div>
-          <p class="item-desc">Code and daily commits.</p>
-        </div>
-
-        <div class="item">
-          <div class="item-title">
+            <span class="sep" aria-hidden="true">◆</span>
             <a href="https://www.linkedin.com/in/campbellcao/">LinkedIn</a>
           </div>
-          <p class="item-desc">Background.</p>
-        </div>
-      </section>
+        </section>
+      </div>
+
+      <div class="featured-col">
+        <aside class="artifact" id="artifact-card" data-loot="Crafted · Math Raiders" data-loot-tier="crafted">
+          <div class="artifact-sheen" aria-hidden="true"></div>
+          <div class="artifact-head">
+            <h2>Math Raiders</h2>
+            <span class="artifact-era">Alpha, 2025–26</span>
+          </div>
+
+          <ul class="stats">
+            <li>Multiplayer math fact fluency game</li>
+            <li>Built from prototype to full <span class="nowrap">K–12</span> production</li>
+            <li><span class="nowrap">Co-designed</span> <span class="nowrap">K–5</span> lessons with learning scientists</li>
+          </ul>
+
+          <div class="item">
+            <div class="item-title">
+              <a href="https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s">Alpha livestream</a>
+            </div>
+            <p class="item-desc">
+              Dr. Zach Groshell on kids loving Math Raiders (<span class="nowrap">1:12:48–1:14:23</span>).
+            </p>
+          </div>
+
+          <div class="item">
+            <div class="item-title">Live gameplay</div>
+            <p class="item-desc">
+              Kindergartener clips shared by <a class="nowrap" href="https://x.com/Austen/status/2116382500524036526">Austen Allred</a> and <a class="nowrap" href="https://x.com/nateliason/status/2121018306303775069">Nat Eliason</a>.
+            </p>
+          </div>
+
+          <div class="item">
+            <div class="item-title">
+              <a href="https://x.com/robfig/status/1991586322511982860">Parent playtest</a>
+            </div>
+            <p class="item-desc">
+              Early parent feedback and live iteration in public replies.
+            </p>
+          </div>
+        </aside>
+
+        <a
+          class="forged-cta"
+          href="./Campbell_Cao_Resume.pdf"
+          data-loot="Unique · One-Page PDF"
+          data-loot-tier="unique"
+        >View Résumé</a>
+      </div>
     </div>
 
-    <section class="section">
-      <h2>Now</h2>
-      <p>
-        Taking a breather in Austin after Alpha and thinking about what to build next.
-      </p>
-      <p>
-        I like making hard, useful things genuinely fun to do without watering down the work
-        itself. AI agents handle the implementation so I can focus on the architecture and tuning
-        how it feels, the part you still cannot automate.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2>Connect</h2>
-      <p>
-        Reach me on <a href="https://x.com/bluelightct">X</a> or at
-        <a href="mailto:campbellcao@gmail.com">campbellcao@gmail.com</a>.
-      </p>
-    </section>
-
     <footer>
-      <span>Austin, TX</span>
-      <span>2026</span>
+      <span id="gem-status">Austin, TX</span>
+      <span class="footer-right">
+        <span class="drop-anchor" id="drop-anchor">
+          <div class="ground-loot-tray" id="loot-tray" hidden>
+            <span class="unique-pillar" id="unique-pillar" aria-hidden="true"></span>
+            <div class="loot-tooltip" id="loot-tooltip" data-tier="unique" aria-live="polite">
+              <div class="loot-sheen" aria-hidden="true"></div>
+              <div class="loot-stage">
+                <img class="loot-art" id="loot-art" width="72" height="72" decoding="async" alt="" />
+                <div class="loot-name" id="loot-name">The Oculus</div>
+                <div class="loot-base" id="loot-base">Swirling Crystal</div>
+                <div class="loot-req" id="loot-req">Required Level: 42</div>
+                <ul class="loot-stats" id="loot-stats"></ul>
+              </div>
+              <div class="loot-tooltip-actions">
+                <button class="loot-btn" id="equip-btn" type="button">Equip</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="equipped-chip" id="equipped-chip" type="button" hidden aria-label="Inspect equipped relic">
+            <img id="equipped-icon" width="20" height="20" decoding="async" alt="" />
+            <span id="equipped-name"></span>
+          </button>
+
+          <button
+            class="cube-trigger"
+            id="cube-btn"
+            type="button"
+            data-loot="Relic Cube"
+            data-loot-tier="crafted"
+            aria-label="Roll relic cube"
+          >
+            <img
+              class="cube-trigger-art"
+              src="assets/relic_cube.webp"
+              width="20"
+              height="20"
+              loading="lazy"
+              decoding="async"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Cube</span>
+          </button>
+        </span>
+        <span>MMXXVI</span>
+      </span>
     </footer>
   </main>
+
+  <script>
+    (() => {
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const EQUIP_KEY = "campbell_equipped_relic_v4";
+
+      /* 1. Spring-damped cursor Light Radius (GPU transform-only) */
+      const torch = document.getElementById("torchlight");
+      let torchSnap = null;
+      if (torch && finePointer && !reducedMotion) {
+        let tx = window.innerWidth * 0.5;
+        let ty = window.innerHeight * 0.28;
+        let cx = tx;
+        let cy = ty;
+        let raf = 0;
+
+        const step = () => {
+          if (document.body.dataset.arena) {
+            raf = 0;
+            return;
+          }
+          cx += (tx - cx) * 0.14;
+          cy += (ty - cy) * 0.14;
+          torch.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+          if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
+            raf = window.requestAnimationFrame(step);
+          } else {
+            raf = 0;
+          }
+        };
+
+        torchSnap = (x, y) => {
+          if (document.body.dataset.arena) return;
+          tx = x;
+          ty = y;
+          cx = x;
+          cy = y;
+          torch.classList.add("is-lit");
+          torch.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+        };
+
+        window.addEventListener("pointermove", (ev) => {
+          if (document.body.dataset.arena) return;
+          tx = ev.clientX;
+          ty = ev.clientY;
+          if (!torch.classList.contains("is-lit")) torch.classList.add("is-lit");
+          if (!raf) raf = window.requestAnimationFrame(step);
+        }, { passive: true });
+
+        document.addEventListener("mouseleave", () => torch.classList.remove("is-lit"));
+      }
+
+      /* 2. Footer status, Alt loot-label reveal, and saved Unique relic badge */
+      const gemStatus = document.getElementById("gem-status");
+      const gemBtn = document.getElementById("soulstone-btn");
+      const dropAnchor = document.getElementById("drop-anchor");
+      const cubeBtn = document.getElementById("cube-btn");
+      const lootTray = document.getElementById("loot-tray");
+      const lootTooltip = document.getElementById("loot-tooltip");
+      const lootArt = document.getElementById("loot-art");
+      const lootName = document.getElementById("loot-name");
+      const lootBase = document.getElementById("loot-base");
+      const lootReq = document.getElementById("loot-req");
+      const lootStats = document.getElementById("loot-stats");
+      const equipBtn = document.getElementById("equip-btn");
+      const equippedChip = document.getElementById("equipped-chip");
+      const equippedIcon = document.getElementById("equipped-icon");
+      const equippedName = document.getElementById("equipped-name");
+
+      let statusTimer = 0;
+      const flashStatus = (text, styleClass) => {
+        if (!gemStatus) return;
+        window.clearTimeout(statusTimer);
+        gemStatus.textContent = text;
+        gemStatus.classList.remove("is-gem", "is-unique");
+        if (styleClass) gemStatus.classList.add(styleClass);
+        statusTimer = window.setTimeout(() => {
+          gemStatus.textContent = "Austin, TX";
+          gemStatus.classList.remove("is-gem", "is-unique");
+        }, 3400);
+      };
+
+      window.addEventListener("keydown", (ev) => {
+        if (ev.key === "Alt" && !document.body.dataset.arena) document.body.classList.add("show-loot");
+        if (ev.key === "Escape" && lootTray && !lootTray.hidden) hideTray();
+      });
+      window.addEventListener("keyup", (ev) => {
+        if (ev.key === "Alt") document.body.classList.remove("show-loot");
+      });
+      window.addEventListener("blur", () => document.body.classList.remove("show-loot"));
+
+      let equippedItem = null;
+      let shownItem = null;
+
+      const applyEquippedPowers = (item) => {
+        delete document.body.dataset.equipped;
+        delete document.body.dataset.powerLight;
+        if (!item) {
+          if (equippedChip) equippedChip.hidden = true;
+          return;
+        }
+        document.body.dataset.equipped = item.kind;
+        document.body.dataset.powerLight = item.kind;
+        if (equippedChip && equippedIcon && equippedName) {
+          equippedChip.hidden = false;
+          equippedChip.dataset.tier = item.tier;
+          equippedIcon.src = item.art;
+          equippedName.textContent = item.name;
+        }
+      };
+
+      const persistEquippedItem = (item) => {
+        equippedItem = item;
+        applyEquippedPowers(equippedItem);
+        try {
+          window.localStorage.setItem(EQUIP_KEY, JSON.stringify(equippedItem));
+        } catch {
+          /* Ignore storage errors */
+        }
+      };
+
+      const isSameItem = (a, b) => Boolean(a && b && a.name === b.name && a.kind === b.kind);
+
+      const hideTray = () => {
+        if (!lootTray || !lootTooltip) return;
+        lootTooltip.classList.remove("is-visible");
+        lootTray.hidden = true;
+      };
+
+      const openTrayWithItem = (item) => {
+        if (!lootTray || !lootTooltip) return;
+        shownItem = item;
+        lootTray.hidden = false;
+        lootTooltip.dataset.tier = item.tier;
+        lootArt.src = item.art;
+        lootArt.alt = `${item.name} ${item.base}`;
+        lootName.textContent = item.name;
+        lootBase.textContent = item.base;
+        lootReq.textContent = `Required Level: ${item.reqLevel}`;
+        lootStats.textContent = "";
+        for (const line of item.stats) {
+          const li = document.createElement("li");
+          li.textContent = line;
+          lootStats.appendChild(li);
+        }
+        equipBtn.textContent = isSameItem(item, equippedItem) ? "Equipped" : "Equip";
+        void lootTooltip.offsetWidth;
+        lootTooltip.classList.add("is-visible");
+      };
+
+      try {
+        const saved = window.localStorage.getItem(EQUIP_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed.name === "string" && typeof parsed.kind === "string" && Array.isArray(parsed.stats)) {
+            equippedItem = parsed;
+            applyEquippedPowers(equippedItem);
+          }
+        }
+      } catch {
+        /* Ignore storage errors */
+      }
+
+      /* 3. Lazy-load modular Counter Duel engine (arena.js) only on explicit user interaction */
+      let arenaPromise = null;
+      let arenaApi = null;
+      const host = {
+        reducedMotion,
+        torchSnap,
+        flashStatus,
+        getEquippedItem: () => equippedItem,
+        persistEquippedItem,
+        hideTray,
+      };
+
+      const loadArena = () => {
+        if (!arenaPromise) {
+          arenaPromise = import("./arena.js").then((mod) => {
+            arenaApi = mod.mountSanctuaryArena(host);
+            window.__SANCTUARY = arenaApi;
+            return arenaApi;
+          });
+        }
+        return arenaPromise;
+      };
+
+      window.__SANCTUARY_LOAD = loadArena;
+      window.__SANCTUARY = {
+        burstFromCube: () => void loadArena().then((api) => api.burstFromCube()),
+        burstFromSoulstone: () => void loadArena().then((api) => api.burstFromSoulstone()),
+        dismissLoot: () => arenaApi?.dismissLoot(),
+        castSpell: (kind, x, y) => void loadArena().then((api) => api.castSpell(kind, x, y)),
+        getState: () => arenaApi?.getState() ?? { mode: "idle", loaded: false },
+      };
+
+      if (equipBtn) {
+        equipBtn.addEventListener("click", () => {
+          if (!shownItem) return;
+          persistEquippedItem(shownItem);
+          arenaApi?.playEquipSound();
+          flashStatus(`Equipped ${equippedItem.name}. ${equippedItem.spellHint}`, "is-unique");
+          hideTray();
+        });
+      }
+
+      if (equippedChip) {
+        equippedChip.addEventListener("click", () => {
+          if (document.body.dataset.arena || !equippedItem) return;
+          if (!lootTray.hidden && isSameItem(shownItem, equippedItem)) hideTray();
+          else openTrayWithItem(equippedItem);
+        });
+      }
+
+      if (cubeBtn) {
+        cubeBtn.addEventListener("pointerenter", () => void loadArena(), { once: true, passive: true });
+        cubeBtn.addEventListener("click", () => {
+          cubeBtn.classList.remove("is-forging");
+          void cubeBtn.offsetWidth;
+          cubeBtn.classList.add("is-forging");
+          window.setTimeout(() => cubeBtn.classList.remove("is-forging"), 260);
+          void loadArena().then((api) => api.burstFromCube());
+        });
+      }
+
+      if (gemBtn) {
+        gemBtn.addEventListener("pointerenter", () => void loadArena(), { once: true, passive: true });
+        gemBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          void loadArena().then((api) => api.strikeSoulstone(1, true));
+        });
+      }
+
+      document.addEventListener("click", (ev) => {
+        if (document.body.dataset.arena) return;
+        const target = ev.target;
+        if (!(target instanceof Element)) return;
+        if (lootTray && !lootTray.hidden && dropAnchor && !dropAnchor.contains(target)) hideTray();
+        if (target.closest("a, button") || !equippedItem) return;
+        void loadArena().then((api) => api.castSpell(equippedItem.kind, ev.clientX, ev.clientY));
+      });
+    })();
+  </script>
 </body>
 </html>
