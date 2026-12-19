@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campbell Cao</title>
+  <meta name="description" content="Product engineer in Austin. Built Math Raiders at Alpha School." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231c1c1a'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23fafaf8'%3EC%3C/text%3E%3C/svg%3E" />
+  <style>
+    @font-face {
+      font-family: "Charter";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/charter_regular.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Charter";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/charter_italic.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Charter";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("fonts/charter_bold.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Charter";
+      font-style: italic;
+      font-weight: 700;
+      font-display: swap;
+      src: url("fonts/charter_bold_italic.woff2") format("woff2");
+    }
+
+    :root {
+      --paper: #fafaf8;
+      --ink: #1c1c1a;
+      --ink-muted: #575751;
+      --rule: #cfcec6;
+      --underline: #a8a79f;
+      --font-serif: "Charter", "Bitstream Charter", Georgia, serif;
+      --font-sans: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: clamp(16.5px, 0.4vw + 16px, 19px);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+      font-variant-ligatures: common-ligatures;
+      font-variant-numeric: lining-nums;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    main {
+      width: 100%;
+      max-width: 40.5rem;
+      margin: 0 auto;
+      padding: clamp(2.75rem, 8vh, 5rem) clamp(1.25rem, 5.5vw, 2.5rem) clamp(3.5rem, 9vh, 5.5rem);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--underline);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.17em;
+      transition: color 120ms ease, text-decoration-color 120ms ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--ink);
+      text-decoration-color: var(--ink);
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* Letterhead: tracked geometric sans matching the print résumé */
+    header {
+      margin-bottom: 2.3rem;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: 1.32rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    nav a {
+      text-decoration-color: transparent;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      text-decoration-color: var(--ink);
+    }
+
+    .intro {
+      margin-bottom: 2.35rem;
+    }
+
+    section {
+      border-top: 1px solid var(--rule);
+      padding-top: 0.65rem;
+      margin-bottom: 2.35rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.95rem;
+    }
+
+    p + p,
+    p + ul {
+      margin-top: 0.95rem;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.55rem;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 0.05rem;
+      top: 0.46rem;
+      font-size: 0.62rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .entry {
+      margin-bottom: 1.15rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.15rem 1rem;
+    }
+
+    .org {
+      font-size: 1.08rem;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .date {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .role {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    footer {
+      margin-top: 3.1rem;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    @media print {
+      :root {
+        --paper: #ffffff;
+        --ink: #000000;
+        --ink-muted: #222222;
+        --rule: #000000;
+      }
+
+      main {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Campbell Cao</h1>
+      <nav aria-label="Links">
+        <span>Austin, TX</span>
+        <a href="./Campbell_Cao_Resume.pdf">Résumé (PDF)</a>
+        <a href="https://github.com/caocampb">GitHub</a>
+        <a href="https://x.com/bluelightct">X</a>
+        <a href="https://www.linkedin.com/in/campbellcao/">LinkedIn</a>
+        <a href="mailto:campbellcao@gmail.com">Email</a>
+      </nav>
+    </header>
+
+    <p class="intro">
+      Product engineer in Austin. Previously at Alpha School, where I pitched and <span class="nowrap">solo-built</span>
+      Math Raiders, a <span class="nowrap">real-time</span> multiplayer <span class="nowrap">math-fact</span>
+      fluency game used by thousands of <span class="nowrap">K–8</span> students across private and public schools.
+    </p>
+
+    <section>
+      <h2>Math Raiders</h2>
+      <p>
+        In a school pilot, Math Raiders beat the incumbent app with 3× daily practice
+        and over 3× fluency gains, winning <span class="nowrap">network-wide</span> rollout. I
+        <span class="nowrap">co-designed</span> guided <span class="nowrap">K–5</span> lessons with learning
+        scientists, built staff dashboards and support tools, and shipped daily with AI agents with
+        zero <span class="nowrap">school-day</span> outages.
+      </p>
+      <ul>
+        <li>
+          Alpha livestream: <a href="https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s">Dr. Zach Groshell on kids loving Math Raiders</a> (<span class="nowrap">1:12:48–1:14:23</span>)
+        </li>
+        <li>
+          Live student gameplay: kindergartener clips shared by <a class="nowrap" href="https://x.com/Austen/status/2116382500524036526">Austen Allred</a> and <a class="nowrap" href="https://x.com/nateliason/status/2121018306303775069">Nat Eliason</a>
+        </li>
+        <li>
+          Parent playtest thread: <a href="https://x.com/robfig/status/1991586322511982860">early parent feedback and live iteration</a> in public replies
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Background</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="org">Alpha School</div>
+          <div class="date">Apr 2025–Dec 2026</div>
+        </div>
+        <div class="role">AI Education Engineer, Austin</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="org">Gauntlet AI</div>
+          <div class="date">Jan–Mar 2025</div>
+        </div>
+        <div class="role">AI Engineering Fellow, Cohort 1, Austin</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="org">University of Southern California</div>
+          <div class="date">Los Angeles</div>
+        </div>
+        <div class="role">B.S., Computer Science / Business Administration</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>
+        Reach me at <a href="mailto:campbellcao@gmail.com">campbellcao@gmail.com</a>, read my
+        <a href="./Campbell_Cao_Resume.pdf">résumé (PDF)</a>, or find me on
+        <a href="https://github.com/caocampb">GitHub</a>,
+        <a href="https://x.com/bluelightct">X</a>, and
+        <a href="https://www.linkedin.com/in/campbellcao/">LinkedIn</a>.
+      </p>
+    </section>
+
+    <footer>Set in Bitstream Charter.</footer>
+  </main>
+</body>
+</html>
