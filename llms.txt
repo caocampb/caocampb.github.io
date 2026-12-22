@@ -1,27 +1,25 @@
 # Campbell Cao
 
-> Product engineer and AI-native builder in Austin, TX. Building software people want to come back to.
+> Product engineer in Austin, TX. Building software people want to come back to.
 
 ## Summary
 
-- Based in Austin, TX; currently exploring what to build or join next.
-- Strength: end-to-end product engineering, AI-native full-stack shipping, real-time multiplayer software, interactive UI, and game feel.
-- Solo-built and ran Math Raiders at Alpha School, scaling from prototype to production across private and public K-12 schools.
+- Based in Austin, TX, figuring out what's next.
+- Strength: full-stack product engineering, real-time multiplayer software, interactive UI, game feel, and shipping reliably with AI coding tools.
+- Pitched, designed, built, and ran Math Raiders solo at Alpha School, from prototype to K-12 students across private and public schools.
 
 ## Experience
 
 ### Alpha School (Apr 2025 - Dec 2026)
 AI Education Engineer, Austin, TX
-- Solo-built Math Raiders, Alpha's production real-time multiplayer math-fact fluency game, scaling from prototype to K-12 students across private and public schools.
-- Outperformed and replaced the incumbent learning app after winning a head-to-head school trial to earn network-wide rollout.
-- Built guided K-5 lessons in collaboration with learning scientists.
-- Owned production end to end: staff dashboards, live school support, and rapid fixes.
-- Shipped daily with AI agents using strict CI, automated playtesting, and staged rollouts.
+- Pitched, designed, built, and ran Math Raiders solo, a real-time multiplayer math fact fluency game scaled from prototype to K-12 students across private and public schools.
+- Beat the previous fluency app on learning outcomes in a school trial to replace it network-wide.
+- Built guided K-5 lessons with Alpha's learning scientists alongside staff dashboards and live classroom support.
+- Kept the game running smoothly across daily classrooms with automated browser playtesting and staged rollouts.
 
 ### Gauntlet AI (Jan - Mar 2025)
 AI Engineering Fellow, Cohort 1, Austin, TX
-- Completed Cohort 1 of Gauntlet AI's intensive AI-first engineering program.
-- Built and shipped full-stack AI apps weekly from scratch under tight deadlines.
+- Cohort 1. Built and shipped a new full-stack AI app every week from scratch.
 
 ## Education
 
@@ -29,14 +27,14 @@ AI Engineering Fellow, Cohort 1, Austin, TX
 
 ## Public Proof (Math Raiders)
 
-- [Alpha livestream](https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s): Dr. Zach Groshell discussing kids loving Math Raiders (1:12:48-1:14:23).
+- [Alpha livestream](https://www.youtube.com/watch?v=1mDJa90zMTI&t=4368s): Dr. Zach Groshell on kids loving Math Raiders (1:12:48-1:14:23).
 - [Live student gameplay (Austen Allred)](https://x.com/Austen/status/2116382500524036526): Kindergartener gameplay clip shared publicly.
 - [Live student gameplay (Nat Eliason)](https://x.com/nateliason/status/2121018306303775069): Kindergartener gameplay clip shared publicly.
-- [Parent playtest thread](https://x.com/robfig/status/1991586322511982860): Early parent feedback and live product iteration in public replies.
+- [Parent playtest thread](https://x.com/robfig/status/1991586322511982860): Early parent feedback and quick fixes in public replies.
 
 ## Links and Contact
 
-- [Personal site](https://caocampb.github.io/): Interactive personal folio and overview.
+- [Personal site](https://caocampb.github.io/): Personal site and overview.
 - [One-page résumé PDF](https://caocampb.github.io/Campbell_Cao_Resume.pdf): Public vector PDF résumé.
 - [Email](mailto:campbellcao@gmail.com): campbellcao@gmail.com
 - [X](https://x.com/bluelightct): @bluelightct
