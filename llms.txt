@@ -6,13 +6,13 @@
 
 - Based in Austin, TX, figuring out what's next.
 - Strength: full-stack product engineering, real-time multiplayer software, interactive UI, game feel, and shipping reliably with AI coding tools.
-- Pitched, designed, built, and ran Math Raiders solo at Alpha School, from prototype to K-12 students across private and public schools.
+- Built and ran Math Raiders solo at Alpha School, from initial pitch to thousands of K-12 students.
 
 ## Experience
 
 ### Alpha School (Apr 2025 - Dec 2026)
 AI Education Engineer, Austin, TX
-- Pitched, designed, built, and ran Math Raiders solo, a real-time multiplayer math fact fluency game scaled from prototype to K-12 students across private and public schools.
+- Built and ran Math Raiders solo, a real-time multiplayer math fact fluency game scaled from initial pitch to thousands of K-12 students.
 - Beat the previous fluency app on learning outcomes in a school trial to replace it network-wide.
 - Built guided K-5 lessons with Alpha's learning scientists alongside staff dashboards and live classroom support.
 - Kept the game running smoothly across daily classrooms with automated browser playtesting and staged rollouts.
